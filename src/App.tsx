@@ -53,11 +53,62 @@ export default function App() {
     return [];
   });
   const [archivalLoaded, setArchivalLoaded] = useState(false);
+  const [serverEntries, setServerEntries] = useState<GuestBookEntry[] | null>(null);
+  const [storageMode, setStorageMode] = useState<'postgresql' | 'memory-preview' | 'local-demo'>(
+    'local-demo'
+  );
+  const [authUser, setAuthUser] = useState<{ name: string; handle: string } | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
 
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
   const [sandboxOpen, setSandboxOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+
+  // Load live Azure Functions guestbook & SWA GitHub auth session when hosted on Azure / SWA CLI
+  useEffect(() => {
+    let cancelled = false;
+
+    async function hydrateAzureState() {
+      try {
+        const res = await fetch('/api/guestbook', { cache: 'no-store' });
+        if (res.ok) {
+          const data = (await res.json()) as {
+            entries?: GuestBookEntry[];
+            storageMode?: 'postgresql' | 'memory-preview';
+          };
+          if (!cancelled && Array.isArray(data.entries)) {
+            setServerEntries(data.entries);
+            setStorageMode(data.storageMode || 'memory-preview');
+          }
+        }
+      } catch {
+        // Plain Vite dev without Functions API falls back smoothly to localStorage.
+      }
+
+      try {
+        const authRes = await fetch('/.auth/me', { cache: 'no-store' });
+        if (authRes.ok) {
+          const payload = (await authRes.json()) as {
+            clientPrincipal?: { userDetails?: string } | null;
+          };
+          const handle = payload.clientPrincipal?.userDetails?.replace(/^@/, '');
+          if (!cancelled && handle) {
+            setAuthUser({ name: handle, handle: `@${handle}` });
+          }
+        }
+      } catch {
+        // Auth endpoint is only present on Azure SWA / SWA CLI.
+      } finally {
+        if (!cancelled) setAuthChecked(true);
+      }
+    }
+
+    hydrateAzureState();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Sync theme attributes to document root
   useEffect(() => {
@@ -119,12 +170,31 @@ export default function App() {
     triggerWipe('replaying wipe transition');
   }, [triggerWipe]);
 
-  const handleAddGuestBookEntry = (payload: {
+  const handleAddGuestBookEntry = async (payload: {
     name: string;
     handle: string;
     node: string;
     message: string;
   }) => {
+    if (storageMode !== 'local-demo') {
+      const res = await fetch('/api/guestbook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json()) as {
+        entry?: GuestBookEntry;
+        storageMode?: 'postgresql' | 'memory-preview';
+        error?: string;
+      };
+      if (!res.ok || !data.entry) {
+        throw new Error(data.error || 'Could not save your note.');
+      }
+      setServerEntries((prev) => [data.entry!, ...(prev || [])]);
+      if (data.storageMode) setStorageMode(data.storageMode);
+      return;
+    }
+
     const initials = payload.name
       .split(/\s+/)
       .map((part) => part[0])
@@ -155,12 +225,13 @@ export default function App() {
     }
   };
 
+  const liveEntries = serverEntries ?? customEntries;
   const allEntries = [
-    ...customEntries,
+    ...liveEntries,
     ...INITIAL_GUESTBOOK_ENTRIES,
     ...(archivalLoaded ? ARCHIVAL_GUESTBOOK_ENTRIES : []),
   ];
-  const totalGuestBookCount = BASE_GUESTBOOK_EPOCH_TOTAL + customEntries.length;
+  const totalGuestBookCount = BASE_GUESTBOOK_EPOCH_TOTAL + liveEntries.length;
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-sans antialiased selection:bg-primary selection:text-on-primary transition-colors duration-200">
@@ -203,6 +274,9 @@ export default function App() {
                 entries={allEntries}
                 totalCount={totalGuestBookCount}
                 hasMoreArchival={!archivalLoaded}
+                authUser={authUser}
+                authChecked={authChecked}
+                storageMode={storageMode}
                 onAddEntry={handleAddGuestBookEntry}
                 onLoadMore={() => setArchivalLoaded(true)}
               />

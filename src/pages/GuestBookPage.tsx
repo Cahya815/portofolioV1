@@ -1,10 +1,11 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   ArrowDown,
   BadgeCheck,
   CheckCheck,
   CheckCircle2,
   Lock,
+  LogOut,
   PenLine,
   Server,
   Shield,
@@ -14,11 +15,27 @@ import { ResilientImage } from '../components/ResilientImage';
 import { IMAGES } from '../data/portfolioData';
 import type { GuestBookEntry } from '../types';
 
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
+      <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5C0 17.81 3.44 22.3 8.21 23.89C8.81 24 9.03 23.63 9.03 23.31C9.03 23.02 9.02 22.27 9.01 21.26C5.67 21.99 4.97 19.65 4.97 19.65C4.42 18.27 3.63 17.9 3.63 17.9C2.54 17.16 3.71 17.17 3.71 17.17C4.92 17.26 5.55 18.41 5.55 18.41C6.62 20.25 8.37 19.72 9.05 19.41C9.16 18.63 9.47 18.1 9.81 17.8C7.15 17.5 4.35 16.47 4.35 11.88C4.35 10.57 4.82 9.5 5.58 8.66C5.46 8.36 5.05 7.14 5.7 5.5C5.7 5.5 6.71 5.18 9 6.73C9.96 6.46 10.98 6.33 12 6.32C13.02 6.33 14.04 6.46 15 6.73C17.29 5.18 18.3 5.5 18.3 5.5C18.95 7.14 18.54 8.36 18.42 8.66C19.18 9.5 19.65 10.57 19.65 11.88C19.65 16.48 16.84 17.49 14.17 17.79C14.6 18.16 14.98 18.89 14.98 20.01C14.98 21.61 14.97 22.9 14.97 23.31C14.97 23.63 15.18 24.01 15.79 23.89C20.56 22.3 24 17.81 24 12.5C24 5.87 18.63 0.5 12 0.5Z" />
+    </svg>
+  );
+}
+
 interface GuestBookPageProps {
   entries: GuestBookEntry[];
   totalCount: number;
   hasMoreArchival: boolean;
-  onAddEntry: (payload: { name: string; handle: string; node: string; message: string }) => void;
+  authUser?: { name: string; handle: string } | null;
+  authChecked?: boolean;
+  storageMode?: 'postgresql' | 'memory-preview' | 'local-demo';
+  onAddEntry: (payload: {
+    name: string;
+    handle: string;
+    node: string;
+    message: string;
+  }) => Promise<void> | void;
   onLoadMore: () => void;
 }
 
@@ -43,16 +60,27 @@ export function GuestBookPage({
   entries,
   totalCount,
   hasMoreArchival,
+  authUser = null,
+  authChecked = true,
+  storageMode = 'local-demo',
   onAddEntry,
   onLoadMore,
 }: GuestBookPageProps) {
-  const [name, setName] = useState('Visitor');
-  const [handle, setHandle] = useState('@visitor');
+  const [name, setName] = useState(authUser?.name || 'Visitor');
+  const [handle, setHandle] = useState(authUser?.handle || '@visitor');
   const [node, setNode] = useState('ID-JOG');
   const [message, setMessage] = useState('');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (authUser) {
+      setName(authUser.name);
+      setHandle(authUser.handle);
+    }
+  }, [authUser]);
 
   const sortedEntries = useMemo(() => {
     const copy = [...entries];
@@ -62,7 +90,7 @@ export function GuestBookPage({
     return copy;
   }, [entries, sortOrder]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const cleanName = name.trim();
     const cleanHandle = handle.trim().startsWith('@') ? handle.trim() : `@${handle.trim()}`;
@@ -79,16 +107,30 @@ export function GuestBookPage({
     }
 
     setValidationError(null);
-    onAddEntry({
-      name: cleanName,
-      handle: cleanHandle,
-      node: cleanNode,
-      message: cleanMsg,
-    });
-    setMessage('');
-    setShowSuccess(true);
-    window.setTimeout(() => setShowSuccess(false), 4500);
+    setSubmitting(true);
+    try {
+      await onAddEntry({
+        name: cleanName,
+        handle: cleanHandle,
+        node: cleanNode,
+        message: cleanMsg,
+      });
+      setMessage('');
+      setShowSuccess(true);
+      window.setTimeout(() => setShowSuccess(false), 4500);
+    } catch (err) {
+      setValidationError(err instanceof Error ? err.message : 'Failed to save your note.');
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  const storageLabel =
+    storageMode === 'postgresql'
+      ? 'Engine: PostgreSQL (Live)'
+      : storageMode === 'memory-preview'
+        ? 'Mode: Azure Memory Preview'
+        : 'Mode: Local Browser Preview';
 
   return (
     <div className="flex flex-col w-full px-4 sm:px-6 md:px-8">
@@ -117,7 +159,7 @@ export function GuestBookPage({
               <span>Azure Functions · Serverless Ledger</span>
             </div>
             <div className="flex items-center justify-between gap-4 text-on-surface-variant font-mono text-xs">
-              <span>Engine: Neon PostgreSQL</span>
+              <span>{storageLabel}</span>
               <span className="text-primary font-semibold">Zod Validated</span>
             </div>
           </div>
@@ -139,14 +181,49 @@ export function GuestBookPage({
                     Digital Inkwell
                   </div>
                   <div className="font-mono text-xs text-on-surface-variant">
-                    Signing as <span className="text-primary font-medium">{handle || '@visitor'}</span>
+                    {authUser ? (
+                      <>
+                        Authenticated via GitHub as{' '}
+                        <span className="text-primary font-medium">{authUser.handle}</span>
+                      </>
+                    ) : storageMode === 'local-demo' ? (
+                      <>
+                        Signing locally as{' '}
+                        <span className="text-primary font-medium">{handle || '@visitor'}</span>
+                      </>
+                    ) : authChecked ? (
+                      'Sign in with GitHub to post on Azure'
+                    ) : (
+                      'Checking GitHub session...'
+                    )}
                   </div>
                 </div>
               </div>
-              <span className="font-mono text-xs px-2.5 py-1 bg-surface-container rounded text-secondary inline-flex items-center gap-1.5 border border-outline-variant self-start sm:self-auto">
-                <Lock className="w-3.5 h-3.5" />
-                <span>Read/Write Ready</span>
-              </span>
+
+              {storageMode !== 'local-demo' ? (
+                authUser ? (
+                  <a
+                    href="/.auth/logout?post_logout_redirect_uri=/"
+                    className="font-mono text-xs px-3 py-1.5 bg-surface-container rounded text-on-surface inline-flex items-center gap-1.5 border border-outline-variant hover:border-primary self-start sm:self-auto"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Sign out</span>
+                  </a>
+                ) : (
+                  <a
+                    href="/.auth/login/github?post_login_redirect_uri=/"
+                    className="font-mono text-xs px-3.5 py-1.5 bg-on-surface text-surface rounded inline-flex items-center gap-1.5 hover:bg-primary hover:text-on-primary transition-colors self-start sm:self-auto"
+                  >
+                    <GitHubIcon />
+                    <span>Sign in with GitHub</span>
+                  </a>
+                )
+              ) : (
+                <span className="font-mono text-xs px-2.5 py-1 bg-surface-container rounded text-secondary inline-flex items-center gap-1.5 border border-outline-variant self-start sm:self-auto">
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Read/Write Ready</span>
+                </span>
+              )}
             </div>
 
             <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
@@ -245,9 +322,10 @@ export function GuestBookPage({
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-secondary text-on-secondary font-display text-sm font-bold tracking-tight hover:bg-primary transition-colors rounded shadow-sm cursor-pointer whitespace-nowrap"
+                  disabled={submitting}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-secondary text-on-secondary font-display text-sm font-bold tracking-tight hover:bg-primary transition-colors rounded shadow-sm cursor-pointer whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <span>Sign Guest Book</span>
+                  <span>{submitting ? 'Saving...' : 'Sign Guest Book'}</span>
                   <PenLine className="w-4 h-4" />
                 </button>
               </div>

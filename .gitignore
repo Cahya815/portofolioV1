@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+api/node_modules/
+api/dist/
+api/local.settings.json
+.swa/
