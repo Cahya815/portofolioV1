@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Syne:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#6d7979","on-primary-container":"#f3fffe","on-primary-fixed-variant":"#004f51","on-primary-fixed":"#002020","inverse-surface":"#313125","surface-bright":"#fcfae7","on-secondary-fixed-variant":"#594236","on-secondary":"#ffffff","surface-dim":"#dcdbc8","on-error-container":"#93000a","on-tertiary-fixed-variant":"#46464f","outline-variant":"#bdc9c9","surface":"#fcfae7","secondary-fixed-dim":"#e1c0b0","inverse-primary":"#70d6d8","on-error":"#ffffff","primary-fixed-dim":"#70d6d8","on-tertiary":"#ffffff","on-tertiary-container":"#fffbff","background":"#fcfae7","error-container":"#ffdad6","surface-container-low":"#f6f4e1","tertiary-container":"#74747d","surface-tint":"#00696b","secondary":"#72594c","tertiary-fixed":"#e3e1ec","error":"#ba1a1a","on-background":"#1c1c11","on-surface-variant":"#3d4949","on-tertiary-fixed":"#1a1b23","surface-container-high":"#ebe9d6","on-secondary-fixed":"#29170e","surface-variant":"#e5e3d1","primary-fixed":"#8df3f5","primary":"#006768","on-secondary-container":"#775d50","tertiary-fixed-dim":"#c7c5d0","surface-container-lowest":"#ffffff","surface-container-highest":"#e5e3d1","on-surface":"#1c1c11","tertiary":"#5b5b64","secondary-fixed":"#fedbcb","inverse-on-surface":"#f3f1df","primary-container":"#008284","on-primary":"#ffffff","secondary-container":"#fbd9c9","surface-container":"#f1efdc"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-lg":"1.5rem","space-xs":"0.25rem","space-xl":"2.5rem","margin":"1rem","space-sm":"0.5rem","gutter":"1rem","margin-desktop":"3rem","space-md":"1rem","gutter-desktop":"1.5rem"},fontFamily:{"headline-xl-mobile":["Syne"],"label-md":["JetBrains Mono"],"headline-xl":["Syne"],"body-sm":["Hanken Grotesk"],"headline-md":["Syne"],"label-sm":["JetBrains Mono"],"headline-lg":["Syne"],"body-lg":["Hanken Grotesk"],"headline-sm":["Syne"],"body-md":["Hanken Grotesk"],"headline-lg-mobile":["Syne"]},fontSize:{"headline-xl-mobile":["2.25rem",{lineHeight:"1.15",letterSpacing:"-0.02em",fontWeight:"800"}],"label-md":["0.8125rem",{lineHeight:"1.4",letterSpacing:"0.02em",fontWeight:"500"}],"headline-xl":["3.5rem",{lineHeight:"1.1",letterSpacing:"-0.03em",fontWeight:"800"}],"body-sm":["0.875rem",{lineHeight:"1.5",letterSpacing:"0.005em",fontWeight:"400"}],"headline-md":["1.75rem",{lineHeight:"1.3",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["0.6875rem",{lineHeight:"1.3",letterSpacing:"0.04em",fontWeight:"500"}],"headline-lg":["2.5rem",{lineHeight:"1.2",letterSpacing:"-0.025em",fontWeight:"700"}],"body-lg":["1.125rem",{lineHeight:"1.65",letterSpacing:"-0.005em",fontWeight:"400"}],"headline-sm":["1.25rem",{lineHeight:"1.35",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["1rem",{lineHeight:"1.6",letterSpacing:"0em",fontWeight:"400"}],"headline-lg-mobile":["1.75rem",{lineHeight:"1.25",letterSpacing:"-0.02em",fontWeight:"700"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary min-h-screen flex flex-col justify-between"><div class="fixed top-0 left-0 w-full h-1 bg-surface-dim z-[60]"><div class="h-full bg-primary w-1/4 transition-all duration-300"></div></div><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-surface-dim"><div class="h-16 max-w-[1180px] mx-auto px-4 md:px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><a class="flex items-baseline gap-2 group" data-path="home" href="#"><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight group-hover:text-primary transition-colors">cahya.id</span><span class="hidden sm:inline-block font-label-sm text-label-sm text-on-surface-variant uppercase px-1.5 py-0.5 bg-surface-container border border-surface-dim rounded">Personal Edition</span></a></div><nav class="hidden lg:flex items-center gap-1 p-1 bg-surface-container border border-surface-dim rounded-full shadow-inner" data-active-classes="bg-primary text-on-primary font-medium rounded-full"><a class="px-3 py-1 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-path="home" href="#">00 Home</a><a class="px-3 py-1 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-path="projects" href="#">01 Projects</a><a class="px-3 py-1 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-path="notebook" href="#">02 Notebook</a><a aria-current="page" class="px-3 py-1 transition-colors bg-primary text-on-primary font-medium rounded-full" data-path="about" href="#">03 About</a><a class="px-3 py-1 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-path="guest-book" href="#">04 Guest Book</a></nav><div class="flex items-center gap-2 md:gap-3 shrink-0"><button class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 bg-surface-container-lowest border border-surface-dim rounded font-label-sm text-label-sm text-secondary hover:bg-surface-variant hover:text-on-surface transition-colors" title="Replay Page Animation" type="button"><span class="material-symbols-outlined text-[14px]">replay</span><span>REPLAY WIPE</span></button><div class="flex items-center gap-1 px-2 py-1 bg-surface-container border border-surface-dim rounded"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">GB: 42</span></div><div class="hidden md:flex items-center gap-1.5 pl-1"><button class="w-3.5 h-3.5 rounded-full bg-[#229799] border border-surface hover:scale-110 transition-transform" title="Teal Theme" type="button"></button><button class="w-3.5 h-3.5 rounded-full bg-[#4b352a] border border-surface hover:scale-110 transition-transform" title="Espresso Theme" type="button"></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 border border-primary-fixed-dim"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface flex-1"><div class="max-w-[1180px] mx-auto px-4 md:px-6 min-h-[calc(100vh-4rem-14rem)] border-x border-surface-dim bg-surface"><div class="flex flex-col w-full">
+<!-- Page Header: Editorial Inset -->
+<section class="py-12 md:py-16">
+<div class="flex flex-col gap-6 max-w-4xl">
+<div class="inline-flex items-center gap-3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-2 py-0.5 bg-surface-container text-secondary rounded">03 // Profile & Backstory</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Jakarta UTC+7 · Node Active</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight leading-tight">
+        A student, builder, and quiet craftsman.
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed max-w-3xl">
+        Living in Yogyakarta, studying computer science, and spending evenings crafting backend services, tinkering with cloud infrastructure, and writing clean, resilient systems.
+      </p>
+</div>
+</section>
+<!-- Narrative Profile & Philosophy Section -->
+<section class="pb-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Portrait & Studio Card -->
+<div class="lg:col-span-5 flex flex-col gap-4">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden p-3 shadow-sm hover:shadow-md transition-shadow">
+<div class="relative w-full h-[360px] rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-500" data-alt="Editorial portrait of a young Indonesian software developer and craftsman in a warm studio lit by natural morning window light and a soft brass desk lamp. In the background, wooden shelves hold notebooks, an artisanal ceramic coffee dripper, a potted monstera, and dual minimalist monitors with subtle terminal code in soft teal. Photographed with gentle 35mm film grain, subtle cinematic shadows, warm cream and deep walnut undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJLXNFwuhY5AdHPYxKIdH8QslWWsMOJbKv4mFRlIcEhpB0d97lv5eVSHwj6Z4QnJtJ1dbhFlNciKg4TjXxGa_qqsaYqLgjnBhcxR7ilB0NCaBrphIWLjIXflN1upJw6O_IvkJTfLFC2OwfD568yycA-N_6WOVcId1VAGIBhnk85Dl-B2vSJYM-uZorRTiApLXWFfoZP7f469SR1VnRsrusUU8tpX4kIPKCZ_Ul9g"/>
+<div class="absolute bottom-3 left-3 right-3 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-2 rounded flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Irvan Cahya Nugraha</span>
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-wide">@Cahya815</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg mt-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">location_on</span>
+<span class="font-label-sm text-label-sm text-on-surface">Yogyakarta, Special Region</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">UTDI CS '26</span>
+</div>
+</div>
+<div class="bg-surface-container p-5 rounded-xl shadow-sm space-y-3">
+<div class="flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase font-semibold">
+<span class="material-symbols-outlined text-[16px]">coffee</span>
+<span>Studio Notes & Rituals</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            I believe that good software, like a well-brewed cup of V60 coffee, requires quiet patience, balanced temperature, and meticulous respect for subtle fundamentals.
+          </p>
+</div>
+</div>
+<!-- Extended Bio Text -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm space-y-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-secondary"></span>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest">Philosophy & Focus</span>
+</div>
+<div class="space-y-5 text-on-surface">
+<p class="font-body-lg text-body-lg leading-relaxed">
+              I started programming out of curiosity about how servers talk to each other across invisible wires. What began as simple bash scripts and primitive socket experiments turned into an abiding appreciation for system internals, deterministic message queues, and high-throughput databases.
+            </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Currently in semester 5 pursuing a Bachelor of Computer Science at <strong class="text-on-surface font-semibold">Universitas Teknologi Digital Yogyakarta (UTDI)</strong>, my academic and independent work centers around distributed backends, API resilience, and automating cloud topologies on Azure with Bicep and Docker containers.
+            </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              When I'm not writing Go or TypeScript services, I unwind by prototyping 2D physics puzzles inside Unity, maintaining my bespoke Neovim config, preparing clean pour-over coffee, and sketching tactile, typographic ideas for experimental web publications.
+            </p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+<div class="bg-surface-container-low p-4 rounded-lg">
+<span class="font-label-sm text-label-sm text-secondary uppercase block mb-1">Current GPA</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">3.82<span class="font-label-sm text-label-sm text-on-surface-variant font-normal"> / 4.0</span></span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<span class="font-label-sm text-label-sm text-secondary uppercase block mb-1">Academic Sem.</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">05<span class="font-label-sm text-label-sm text-on-surface-variant font-normal"> / 08</span></span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg col-span-2 sm:col-span-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase block mb-1">Primary Stacks</span>
+<span class="font-label-md text-label-md text-primary font-medium block mt-1">Go · TS · Azure</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Activity Heatmap Section -->
+<section class="pb-16">
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl shadow-sm space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+              GitHub Commit Activity & Cadence
+            </h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Verified repository telemetry for handle <code class="bg-surface-container px-1.5 py-0.5 rounded font-label-sm text-label-sm text-secondary">@Cahya815</code> across 2024 – 2025.
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-4 text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface font-semibold">1,420+</span> Contributions
+          </div>
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded">
+<span class="text-on-surface font-semibold">38</span> Repositories
+          </div>
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded">
+<span class="text-primary font-semibold">99.4%</span> Consistency Streak
+          </div>
+</div>
+</div>
+<!-- Visual Heatmap Grid Mock -->
+<div class="bg-surface-container-low p-4 md:p-6 rounded-lg overflow-x-auto">
+<div class="min-w-[700px] flex flex-col gap-2">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-1 px-1">
+<span>Oct</span>
+<span>Nov</span>
+<span>Dec</span>
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span>Apr</span>
+<span>May</span>
+<span>Jun</span>
+<span>Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+</div>
+<!-- Heatmap 7-row calendar grid generator simulation -->
+<div class="grid grid-flow-col grid-rows-7 gap-1.5" id="github-heatmap-grid">
+<!-- Programmatically rendered or statically diversified via CSS for authentic rhythm -->
+<!-- Row representations -->
+</div>
+<div class="flex items-center justify-between pt-3 font-label-sm text-label-sm text-on-surface-variant">
+<span>Learn more about continuous integration rhythms</span>
+<div class="flex items-center gap-1.5">
+<span>Less</span>
+<span class="w-3 h-3 rounded-[2px] bg-surface"></span>
+<span class="w-3 h-3 rounded-[2px] bg-[#99f6e4]"></span>
+<span class="w-3 h-3 rounded-[2px] bg-primary"></span>
+<span class="w-3 h-3 rounded-[2px] bg-[#004f51]"></span>
+<span>More</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills & Craft Arsenal (Editorial Spec Matrix) -->
+<section class="pb-16">
+<div class="space-y-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">03.2 // Technical Stack</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Skills & Craft Arsenal</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+          A disciplined, production-vetted toolbox centered on clarity, operational simplicity, and low cognitive overhead.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Cloud & Infra -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="space-y-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">cloud</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Infrastructure</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Cloud & Automation</h3>
+</div>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Microsoft Azure (Container Apps, Functions)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Docker Engine & Compose</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Bicep Infrastructure as Code</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Linux & Ubuntu Server</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>GitHub Actions CI/CD Pipelines</span>
+</li>
+</ul>
+</div>
+<div class="pt-6">
+<span class="inline-block px-2.5 py-1 bg-surface-container rounded font-label-sm text-label-sm text-primary font-medium">Azure Cloud Native</span>
+</div>
+</div>
+<!-- Card 2: Backend & Data -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="space-y-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">database</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Persistence & Logic</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Backend & Data</h3>
+</div>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Go (Golang) Microservices</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>TypeScript & Node.js / Express</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>PostgreSQL (Neon Serverless)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Prisma ORM & Drizzle</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Redis In-memory Caching</span>
+</li>
+</ul>
+</div>
+<div class="pt-6">
+<span class="inline-block px-2.5 py-1 bg-surface-container rounded font-label-sm text-label-sm text-primary font-medium">Deterministic APIs</span>
+</div>
+</div>
+<!-- Card 3: Frontend & Creative -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="space-y-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">palette</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Interfaces</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Frontend & Creative</h3>
+</div>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Next.js 15 (App Router & SSR)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Tailwind CSS Architecture</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Framer Motion Choreography</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Unity 2D Engine (C# Scripting)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Editorial Typography & Grid Systems</span>
+</li>
+</ul>
+</div>
+<div class="pt-6">
+<span class="inline-block px-2.5 py-1 bg-surface-container rounded font-label-sm text-label-sm text-primary font-medium">Craft & Game Mechanics</span>
+</div>
+</div>
+<!-- Card 4: Daily Environment -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="space-y-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">construction</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Environment</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Daily Dev Tools</h3>
+</div>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Neovim (Custom Lua configs)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>VS Code (Minimal setup)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Git & Semantic Commits</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Postman & HTTPie Profiling</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Obsidian (Zettelkasten archive)</span>
+</li>
+</ul>
+</div>
+<div class="pt-6">
+<span class="inline-block px-2.5 py-1 bg-surface-container rounded font-label-sm text-label-sm text-primary font-medium">Keyboard Driven</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience & Education Timeline -->
+<section class="pb-16">
+<div class="bg-surface-container-lowest p-6 md:p-10 rounded-xl shadow-sm space-y-8">
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">03.3 // Progression</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Experience & Education</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Continuous Record · 2022 to Present</span>
+</div>
+<div class="relative pl-6 sm:pl-8 space-y-10 before:content-[''] before:absolute before:left-2 sm:before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-variant">
+<!-- Item 1: Degree -->
+<div class="relative space-y-3 group">
+<div class="absolute -left-[27px] sm:-left-[35px] top-1.5 w-4 h-4 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-2 py-0.5 bg-primary text-on-primary rounded font-medium">Current Academics</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">2022 — Present</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Universitas Teknologi Digital Yogyakarta (UTDI)</h3>
+<p class="font-body-md text-body-md text-primary font-medium">Bachelor of Computer Science (Informatics) · GPA 3.82</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl leading-relaxed">
+            Concentrating on distributed systems, data structures, network protocols, and software verification. Active lead in laboratory workshops and practical backend systems demonstrations.
+          </p>
+</div>
+<!-- Item 2: Backend Intern -->
+<div class="relative space-y-3 group">
+<div class="absolute -left-[27px] sm:-left-[35px] top-1.5 w-4 h-4 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-2 py-0.5 bg-surface-container text-on-surface-variant rounded">Industry Role</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">2024</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Backend Engineering Intern / Freelance Builder</h3>
+<p class="font-body-md text-body-md text-secondary font-medium">Cloud Services & Event-Driven Pipelines</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl leading-relaxed">
+            Constructed modular webhook aggregators and resilient REST APIs with Dockerized deployments. Reduced asynchronous event ingestion latency and orchestrated continuous testing rigs using GitHub Actions.
+          </p>
+</div>
+<!-- Item 3: Tech Club Member -->
+<div class="relative space-y-3 group">
+<div class="absolute -left-[27px] sm:-left-[35px] top-1.5 w-4 h-4 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-2 py-0.5 bg-surface-container text-on-surface-variant rounded">Leadership & Mentorship</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">2023 — 2024</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Campus Tech Club Core Member</h3>
+<p class="font-body-md text-body-md text-tertiary font-medium">Mentorship Lead · Student Community</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl leading-relaxed">
+            Organized weekly peer coding clinics. Mentored first- and second-year undergraduates on Git branching etiquette, Linux terminal proficiency, shell scripting, and idiomatic TypeScript patterns.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Personal Corner, Workspace & Colophon -->
+<section class="pb-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<!-- Desk Environment Visual -->
+<div class="lg:col-span-6 bg-surface-container-lowest p-6 md:p-8 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">desk</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Workspace Spec & Hardware</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">The Daily Setup</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            A quiet sanctuary optimized for focus. Everything is stripped of excessive RGB lights or cluttered distractions:
+          </p>
+<div class="space-y-2 pt-2">
+<div class="flex items-center justify-between py-2 px-3 bg-surface-container-low rounded">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Mechanical Keyboard</span>
+<span class="font-label-sm text-label-sm text-secondary">Keychron V1 · Gateron Yellow</span>
+</div>
+<div class="flex items-center justify-between py-2 px-3 bg-surface-container-low rounded">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Editor Typography</span>
+<span class="font-label-sm text-label-sm text-secondary">JetBrains Mono 11pt</span>
+</div>
+<div class="flex items-center justify-between py-2 px-3 bg-surface-container-low rounded">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Workstation OS</span>
+<span class="font-label-sm text-label-sm text-secondary">Arch Linux / Ubuntu WSL2</span>
+</div>
+<div class="flex items-center justify-between py-2 px-3 bg-surface-container-low rounded">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Daily Brew</span>
+<span class="font-label-sm text-label-sm text-secondary">Ethiopian Light Roast (Hario V60)</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 rounded-lg overflow-hidden h-44 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="Close-up architectural photograph of a minimalist wooden workspace setup. Features a matte black mechanical keyboard with cream keycaps, a clean ceramic mug with light roast filter coffee, neat hand-bound engineering notebooks, and soft diffuse window lighting casting gentle shadows on a natural birch wood surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjCe9oCfvWvArNv2f9Z_DDinzyLN6ep8yWmIvCVurS1Pe1v2qzG8WUIqTVWGok1zAkiUkBPPGV-dI0Qt1Ck2aoXpDGhMnXdzAGpnTcBsyQWa3Jwb1UDjqYQoEPDR_adPav7RsU5Db62vrB7H8I0cg32FemyoP2BUT7gdVXXLwjENfMHUuz83-z6Lh8dZ6FozYnw6zWbAJl5-r2_pTC7Vc6o125el8yyPWyDoXxWw"/>
+</div>
+</div>
+<!-- Contact & Collaboration Callout -->
+<div class="lg:col-span-6 bg-[#4b352a] text-[#fcfae7] p-8 md:p-10 rounded-xl shadow-md flex flex-col justify-between">
+<div class="space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-[#594236] rounded text-primary-fixed">
+<span class="w-2 h-2 rounded-full bg-primary-fixed"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide">Inquiries & Synergies</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-[#fcfae7] font-bold tracking-tight">
+            Let's build reliable software together.
+          </h3>
+<p class="font-body-md text-body-md text-[#e5e3d1] leading-relaxed">
+            Open for backend engineering internships, cloud architecture dialogues, collaborative open-source builds, or friendly discussions about distributed systems and game mechanics.
+          </p>
+<div class="p-4 bg-[#3b271d] rounded-lg space-y-2">
+<div class="font-label-sm text-label-sm text-[#c7c5d0] uppercase">Direct Dispatch</div>
+<div class="font-label-md text-label-md text-[#fcfae7] font-semibold tracking-wide">irvancahya.dev@gmail.com</div>
+</div>
+</div>
+<div class="pt-8 flex flex-wrap items-center gap-3">
+<a class="px-5 py-2.5 bg-primary text-on-primary rounded font-label-md text-label-md font-medium hover:bg-primary-container transition-colors inline-flex items-center gap-2 shadow-sm" href="mailto:irvancahya.dev@gmail.com">
+<span>Get in Touch (Email)</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+<a class="px-4 py-2.5 bg-[#594236] text-[#fcfae7] rounded font-label-md text-label-md font-medium hover:bg-[#72594c] transition-colors inline-flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span>Download CV / Resume</span>
+</a>
+<a class="px-4 py-2.5 bg-transparent border-0 text-[#e5e3d1] hover:text-[#fcfae7] underline underline-offset-4 rounded font-label-md text-label-md font-medium transition-colors inline-flex items-center gap-1" data-path="guest-book" href="#">
+<span>View Guest Book</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive heatmap generator script -->
+<script>
+    (function initHeatmap() {
+      const grid = document.getElementById('github-heatmap-grid');
+      if (!grid) return;
+      
+      // Seedable or predictable pseudo-randomness for realistic streaks
+      const days = 52 * 7;
+      const palette = [
+        'bg-surface', 
+        'bg-[#99f6e4]', 
+        'bg-primary', 
+        'bg-[#004f51]'
+      ];
+
+      // Pattern: High activity during weekday midweeks, steady weekends
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < days; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'w-3 h-3 rounded-[2px] transition-transform hover:scale-125 cursor-pointer';
+        
+        const dayOfWeek = i % 7;
+        const rand = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+        const norm = Math.abs(rand);
+
+        let colorIdx = 0;
+        if (norm > 0.72) {
+          colorIdx = 3;
+        } else if (norm > 0.45) {
+          colorIdx = 2;
+        } else if (norm > 0.22) {
+          colorIdx = 1;
+        } else {
+          colorIdx = 0;
+        }
+
+        // Add intensity boost to simulate focused sprints
+        if (i > 180 && i < 240 && colorIdx < 3) {
+          colorIdx = Math.min(3, colorIdx + 1);
+        }
+
+        cell.classList.add(palette[colorIdx]);
+        cell.setAttribute('title', `Activity level: ${colorIdx} on day ${i + 1}`);
+        fragment.appendChild(cell);
+      }
+      grid.appendChild(fragment);
+    })();
+  </script>
+</div></div></main><footer class="w-full bg-[#4b352a] text-[#fcfae7] border-t-2 border-primary mt-auto"><div class="max-w-[1180px] mx-auto px-4 md:px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"><div class="space-y-2"><div class="flex items-center gap-3"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-[#fcfae7]">cahya.id</span><span class="font-label-sm text-label-sm text-[#dcdbc8] uppercase tracking-wider px-2 py-0.5 border border-[#72594c] rounded">Archival Node</span></div><p class="font-body-sm text-body-sm text-[#e5e3d1] max-w-md">Personal editorial cabinet, software craft portfolio, and architectural thought stream curated by Irvan Cahya Nugraha.</p></div><div class="flex flex-col md:items-end gap-3"><div class="flex items-center gap-2 font-label-sm text-label-sm text-[#e5e3d1]"><span class="inline-block w-2 h-2 rounded-full bg-primary-fixed"></span><span>ALL SYSTEMS OPERATIONAL · JAKARTA UTC+7</span></div><div class="font-label-sm text-label-sm text-[#c7c5d0]">© 2025 Irvan Cahya Nugraha · Made with craft and tea</div><div class="flex items-center gap-4 text-[#e5e3d1] font-label-sm text-label-sm pt-1"><a class="underline underline-offset-4 decoration-[#72594c] hover:text-primary-fixed transition-colors" data-path="notebook" href="#">Colophon</a><a class="underline underline-offset-4 decoration-[#72594c] hover:text-primary-fixed transition-colors" data-path="about" href="#">Curriculum Vitae</a><a class="underline underline-offset-4 decoration-[#72594c] hover:text-primary-fixed transition-colors" data-path="guest-book" href="#">Leave Note</a></div></div></div></footer></body></html>

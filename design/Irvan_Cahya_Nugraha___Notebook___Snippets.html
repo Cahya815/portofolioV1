@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=JetBrains+Mono:wght@100..900&family=Syne:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline":"#6d7979","on-primary-container":"#f3fffe","on-primary-fixed-variant":"#004f51","on-primary-fixed":"#002020","inverse-surface":"#313125","surface-bright":"#fcfae7","on-secondary-fixed-variant":"#594236","on-secondary":"#ffffff","surface-dim":"#dcdbc8","on-error-container":"#93000a","on-tertiary-fixed-variant":"#46464f","outline-variant":"#bdc9c9","surface":"#fcfae7","secondary-fixed-dim":"#e1c0b0","inverse-primary":"#70d6d8","on-error":"#ffffff","primary-fixed-dim":"#70d6d8","on-tertiary":"#ffffff","on-tertiary-container":"#fffbff","background":"#fcfae7","error-container":"#ffdad6","surface-container-low":"#f6f4e1","tertiary-container":"#74747d","surface-tint":"#00696b","secondary":"#72594c","tertiary-fixed":"#e3e1ec","error":"#ba1a1a","on-background":"#1c1c11","on-surface-variant":"#3d4949","on-tertiary-fixed":"#1a1b23","surface-container-high":"#ebe9d6","on-secondary-fixed":"#29170e","surface-variant":"#e5e3d1","primary-fixed":"#8df3f5","primary":"#006768","on-secondary-container":"#775d50","tertiary-fixed-dim":"#c7c5d0","surface-container-lowest":"#ffffff","surface-container-highest":"#e5e3d1","on-surface":"#1c1c11","tertiary":"#5b5b64","secondary-fixed":"#fedbcb","inverse-on-surface":"#f3f1df","primary-container":"#008284","on-primary":"#ffffff","secondary-container":"#fbd9c9","surface-container":"#f1efdc"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-lg":"1.5rem","space-xs":"0.25rem","space-xl":"2.5rem","margin":"1rem","space-sm":"0.5rem","gutter":"1rem","margin-desktop":"3rem","space-md":"1rem","gutter-desktop":"1.5rem"},fontFamily:{"headline-xl-mobile":["Syne"],"label-md":["JetBrains Mono"],"headline-xl":["Syne"],"body-sm":["Hanken Grotesk"],"headline-md":["Syne"],"label-sm":["JetBrains Mono"],"headline-lg":["Syne"],"body-lg":["Hanken Grotesk"],"headline-sm":["Syne"],"body-md":["Hanken Grotesk"],"headline-lg-mobile":["Syne"]},fontSize:{"headline-xl-mobile":["2.25rem",{lineHeight:"1.15",letterSpacing:"-0.02em",fontWeight:"800"}],"label-md":["0.8125rem",{lineHeight:"1.4",letterSpacing:"0.02em",fontWeight:"500"}],"headline-xl":["3.5rem",{lineHeight:"1.1",letterSpacing:"-0.03em",fontWeight:"800"}],"body-sm":["0.875rem",{lineHeight:"1.5",letterSpacing:"0.005em",fontWeight:"400"}],"headline-md":["1.75rem",{lineHeight:"1.3",letterSpacing:"-0.02em",fontWeight:"700"}],"label-sm":["0.6875rem",{lineHeight:"1.3",letterSpacing:"0.04em",fontWeight:"500"}],"headline-lg":["2.5rem",{lineHeight:"1.2",letterSpacing:"-0.025em",fontWeight:"700"}],"body-lg":["1.125rem",{lineHeight:"1.65",letterSpacing:"-0.005em",fontWeight:"400"}],"headline-sm":["1.25rem",{lineHeight:"1.35",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["1rem",{lineHeight:"1.6",letterSpacing:"0em",fontWeight:"400"}],"headline-lg-mobile":["1.75rem",{lineHeight:"1.25",letterSpacing:"-0.02em",fontWeight:"700"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary min-h-screen flex flex-col justify-between"><div class="fixed top-0 left-0 w-full h-1 bg-surface-dim z-[60]"><div class="h-full bg-primary w-1/4 transition-all duration-300"></div></div><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-surface-dim"><div class="h-16 max-w-[1180px] mx-auto px-4 md:px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><a class="flex items-baseline gap-2 group" data-path="home" href="#"><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight group-hover:text-primary transition-colors">cahya.id</span><span class="hidden sm:inline-block font-label-sm text-label-sm text-on-surface-variant uppercase px-1.5 py-0.5 bg-surface-container border border-surface-dim rounded">Personal Edition</span></a></div><nav class="hidden lg:flex items-center gap-1 p-1 bg-surface-container border border-surface-dim rounded-full shadow-inner" data-active-classes="bg-primary text-on-primary font-medium rounded-full"><a class="px-3 py-1 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-path="home" href="#">00 Home</a><a class="px-3 py-1 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-path="projects" href="#">01 Projects</a><a aria-current="page" class="px-3 py-1 transition-colors bg-primary text-on-primary font-medium rounded-full" data-path="notebook" href="#">02 Notebook</a><a class="px-3 py-1 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-path="about" href="#">03 About</a><a class="px-3 py-1 text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" data-path="guest-book" href="#">04 Guest Book</a></nav><div class="flex items-center gap-2 md:gap-3 shrink-0"><button class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 bg-surface-container-lowest border border-surface-dim rounded font-label-sm text-label-sm text-secondary hover:bg-surface-variant hover:text-on-surface transition-colors" title="Replay Page Animation" type="button"><span class="material-symbols-outlined text-[14px]">replay</span><span>REPLAY WIPE</span></button><div class="flex items-center gap-1 px-2 py-1 bg-surface-container border border-surface-dim rounded"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">GB: 42</span></div><div class="hidden md:flex items-center gap-1.5 pl-1"><button class="w-3.5 h-3.5 rounded-full bg-[#229799] border border-surface hover:scale-110 transition-transform" title="Teal Theme" type="button"></button><button class="w-3.5 h-3.5 rounded-full bg-[#4b352a] border border-surface hover:scale-110 transition-transform" title="Espresso Theme" type="button"></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 border border-primary-fixed-dim"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface flex-1"><div class="max-w-[1180px] mx-auto px-4 md:px-6 min-h-[calc(100vh-4rem-14rem)] border-x border-surface-dim bg-surface"><div class="flex flex-col w-full">
+<!-- Top Ambient Editorial Meta Bar -->
+<section class="w-full pt-10 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-3 max-w-2xl">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 bg-surface-container rounded-sm shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">02 // WRITINGS & CODE NOTEBOOK</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight leading-none">
+        Essays, Engineering Notes & Handy Snippets.
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant pt-2 max-w-xl">
+        Reflections on cloud engineering, software craftsmanship, minimalist design systems, and modular backend code. Written between Jakarta and cloud consoles.
+      </p>
+</div>
+<!-- Live Reading Metric & Colophon Strip -->
+<div class="flex flex-row md:flex-col items-start md:items-end gap-3 shrink-0">
+<div class="p-3 bg-surface-container-lowest rounded-sm shadow-sm flex items-center gap-3">
+<div class="w-8 h-8 rounded-sm bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Index Health</div>
+<div class="font-label-md text-label-md text-on-surface font-semibold">14 Archival Logs · 2 Languages</div>
+</div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant hidden sm:block">
+        Format: Markdown / Spec 2.4 / UTC+7
+      </div>
+</div>
+</section>
+<!-- Interactive Filter Bar -->
+<section class="w-full py-4 my-2 sticky top-16 z-40 bg-surface/95 backdrop-blur-sm">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="inline-flex p-1 bg-surface-container rounded-sm shadow-sm gap-1" id="filter-container">
+<button class="filter-tab px-3.5 py-1.5 rounded-sm font-label-md text-label-md bg-secondary text-surface transition-all" data-filter="all" type="button">
+          All Notes (14)
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-filter="articles" type="button">
+          Articles & Essays (8)
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-filter="snippets" type="button">
+          Handy Snippets (6)
+        </button>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-lowest rounded-sm text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">translate</span>
+<span>Bilingual Index (ID / EN)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Editorial Grid -->
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 pb-16">
+<!-- Left 8 Columns: Articles & Snippet Blocks -->
+<div class="lg:col-span-8 space-y-12">
+<!-- SECTION A: Featured Bilingual Articles -->
+<section class="space-y-6" id="articles-group">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-sm"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Section A // Dispatches & Retrospectives</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Continuous Feed</span>
+</div>
+<!-- Article Card 1 (ID) -->
+<article class="group bg-surface-container-lowest p-6 md:p-8 rounded-sm shadow-sm hover:shadow-md transition-all space-y-4 relative overflow-hidden" data-type="article">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-primary text-on-primary font-label-sm text-label-sm font-semibold rounded-sm">ID</span>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-sm">Systems · UI Philosophy</span>
+</div>
+<div class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant">
+<span>6 min read</span>
+<span class="inline-block w-1 h-1 rounded-full bg-surface-dim"></span>
+<time datetime="2025-01-14">2025.01.14</time>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">
+<a class="focus:outline-none" href="#">
+              Membangun Backend Tanpa Mengorbankan Kehangatan UI
+            </a>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Seringkali developer backend memperlakukan antarmuka pengguna sebagai renungan belaka. Catatan tentang bagaimana merancang API yang mindful terhadap kebutuhan pengalaman visual yang humanis, menangani latency mikro dengan deterministik, dan menolak status error generik.
+          </p>
+<div class="pt-2 flex items-center justify-between">
+<a class="inline-flex items-center gap-1.5 text-primary font-label-md text-label-md font-semibold hover:text-primary-container transition-colors group-hover:translate-x-1 duration-200" href="#">
+<span>Baca Catatan Lengkap</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">
+              ref: art-2025-01
+            </div>
+</div>
+</article>
+<!-- Article Card 2 (EN) -->
+<article class="group bg-surface-container-lowest p-6 md:p-8 rounded-sm shadow-sm hover:shadow-md transition-all space-y-4 relative overflow-hidden" data-type="article">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-secondary text-surface font-label-sm text-label-sm font-semibold rounded-sm">EN</span>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-sm">DevOps · Cloud Architecture</span>
+</div>
+<div class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant">
+<span>5 min read</span>
+<span class="inline-block w-1 h-1 rounded-full bg-surface-dim"></span>
+<time datetime="2024-12-02">2024.12.02</time>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">
+<a class="focus:outline-none" href="#">
+              Why Cloud Engineering Lives Under the Hood, Not on the Front Page
+            </a>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Resisting the urge to plaster terminal dumps and latency counters on personal portfolio heroes. Let your uptime, clean Bicep templates, zero-downtime workflows, and rock-solid state management speak for themselves without theatrical technical noise.
+          </p>
+<div class="pt-2 flex items-center justify-between">
+<a class="inline-flex items-center gap-1.5 text-primary font-label-md text-label-md font-semibold hover:text-primary-container transition-colors group-hover:translate-x-1 duration-200" href="#">
+<span>Read Essay</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">
+              ref: art-2024-09
+            </div>
+</div>
+</article>
+<!-- Article Card 3 (EN) -->
+<article class="group bg-surface-container-lowest p-6 md:p-8 rounded-sm shadow-sm hover:shadow-md transition-all space-y-4 relative overflow-hidden" data-type="article">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-secondary text-surface font-label-sm text-label-sm font-semibold rounded-sm">EN</span>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-sm">Full-Stack · React</span>
+</div>
+<div class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant">
+<span>4 min read</span>
+<span class="inline-block w-1 h-1 rounded-full bg-surface-dim"></span>
+<time datetime="2024-10-18">2024.10.18</time>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">
+<a class="focus:outline-none" href="#">
+              Migrating to Next.js 15 App Router with Strict TypeScript
+            </a>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Practical lessons learned while restructuring a modular portfolio with server actions, Zod form pipelines, and Framer Motion route wipes. Tackling edge runtime quirks and keeping memory allocations disciplined.
+          </p>
+<div class="pt-2 flex items-center justify-between">
+<a class="inline-flex items-center gap-1.5 text-primary font-label-md text-label-md font-semibold hover:text-primary-container transition-colors group-hover:translate-x-1 duration-200" href="#">
+<span>Read Essay</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">
+              ref: art-2024-06
+            </div>
+</div>
+</article>
+<!-- Article Card 4 (ID) -->
+<article class="group bg-surface-container-lowest p-6 md:p-8 rounded-sm shadow-sm hover:shadow-md transition-all space-y-4 relative overflow-hidden" data-type="article">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-primary text-on-primary font-label-sm text-label-sm font-semibold rounded-sm">ID</span>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-sm">Career · Learning</span>
+</div>
+<div class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant">
+<span>7 min read</span>
+<span class="inline-block w-1 h-1 rounded-full bg-surface-dim"></span>
+<time datetime="2024-08-30">2024.08.30</time>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">
+<a class="focus:outline-none" href="#">
+              Perjalanan Semester 5: Menyelami Ekosistem Azure dan Docker dari Kamar Kos
+            </a>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Eksplorasi sertifikasi cloud, mengelola cluster sederhana, dan membiasakan diri menulis Infrastructure as Code sejak bangku kuliah. Menjawab rasa penasaran mengapa konfigurasi deklaratif jauh lebih menenangkan pikiran daripada manual dashboard clicking.
+          </p>
+<div class="pt-2 flex items-center justify-between">
+<a class="inline-flex items-center gap-1.5 text-primary font-label-md text-label-md font-semibold hover:text-primary-container transition-colors group-hover:translate-x-1 duration-200" href="#">
+<span>Baca Catatan Lengkap</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">
+              ref: art-2024-03
+            </div>
+</div>
+</article>
+</section>
+<!-- SECTION B: Handy Snippets Library -->
+<section class="space-y-6 pt-4" id="snippets-group">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-secondary rounded-sm"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">03 // Re-usable Snippets from Daily Craft</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Copy-paste ready modules</span>
+</div>
+<!-- Snippet Card 1: Azure SWA Action -->
+<div class="bg-surface-container-lowest rounded-sm shadow-sm overflow-hidden" data-type="snippet">
+<div class="px-5 py-3 bg-surface-container flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 truncate">
+<span class="material-symbols-outlined text-[18px] text-primary">terminal</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">azure-static-web-apps.yml</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-1.5 py-0.5 bg-surface-container-high rounded-sm">GitHub Action · CI/CD</span>
+</div>
+<button class="shrink-0 px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-dim text-on-surface font-label-sm text-label-sm rounded-sm shadow-sm flex items-center gap-1 transition-colors" onclick="copyCode(this, 'snippet-code-1')" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>Copy Snippet</span>
+</button>
+</div>
+<pre class="p-5 overflow-x-auto text-[13px] leading-relaxed font-label-md bg-[#1e201e] text-[#f6f4e1] selection:bg-primary selection:text-on-primary"><code id="snippet-code-1"><span class="text-[#70d6d8]">name</span>: Azure SWA Deploy
+<span class="text-[#70d6d8]">on</span>:
+  <span class="text-[#70d6d8]">push</span>:
+    <span class="text-[#70d6d8]">branches</span>: [ main ]
+<span class="text-[#70d6d8]">jobs</span>:
+  <span class="text-[#70d6d8]">build_and_deploy</span>:
+    <span class="text-[#70d6d8]">runs-on</span>: ubuntu-latest
+    <span class="text-[#70d6d8]">steps</span>:
+      - <span class="text-[#8df3f5]">uses</span>: actions/checkout@v3
+      - <span class="text-[#8df3f5]">uses</span>: Azure/static-web-apps-deploy@v1
+        <span class="text-[#70d6d8]">with</span>:
+          <span class="text-[#8df3f5]">azure_static_web_apps_api_token</span>: ${{ secrets.AZURE_SWA_TOKEN }}
+          <span class="text-[#8df3f5]">app_location</span>: "/"
+          <span class="text-[#8df3f5]">api_location</span>: "api"
+          <span class="text-[#8df3f5]">output_location</span>: "out"</code></pre>
+<div class="px-5 py-3 bg-surface-container-low flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="truncate">Lightweight zero-cold-start deployment configuration for personal static artifacts with serverless API hooks.</span>
+<span class="font-label-sm text-label-sm shrink-0 font-mono text-secondary ml-4">YAML</span>
+</div>
+</div>
+<!-- Snippet Card 2: Zod Validator -->
+<div class="bg-surface-container-lowest rounded-sm shadow-sm overflow-hidden" data-type="snippet">
+<div class="px-5 py-3 bg-surface-container flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 truncate">
+<span class="material-symbols-outlined text-[18px] text-primary">data_object</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">zod-guestbook-guard.ts</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-1.5 py-0.5 bg-surface-container-high rounded-sm">TypeScript · Validation</span>
+</div>
+<button class="shrink-0 px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-dim text-on-surface font-label-sm text-label-sm rounded-sm shadow-sm flex items-center gap-1 transition-colors" onclick="copyCode(this, 'snippet-code-2')" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>Copy Snippet</span>
+</button>
+</div>
+<pre class="p-5 overflow-x-auto text-[13px] leading-relaxed font-label-md bg-[#1e201e] text-[#f6f4e1] selection:bg-primary selection:text-on-primary"><code id="snippet-code-2"><span class="text-[#70d6d8]">import</span> { z } <span class="text-[#70d6d8]">from</span> <span class="text-[#fbd9c9]">"zod"</span>;
+
+<span class="text-[#70d6d8]">export const</span> GuestNoteSchema = z.object({
+  name: z.string().min(2).max(40).trim(),
+  handle: z.string().startsWith(<span class="text-[#fbd9c9]">"@"</span>).max(30),
+  message: z.string().min(5).max(300).trim(),
+  city: z.string().optional(),
+});
+
+<span class="text-[#70d6d8]">export type</span> GuestNote = z.infer<<span class="text-[#8df3f5]">typeof</span> GuestNoteSchema>;</code></pre>
+<div class="px-5 py-3 bg-surface-container-low flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="truncate">Deterministic validation layer stripping dirty payloads before committing records to the PostgreSQL ledger.</span>
+<span class="font-label-sm text-label-sm shrink-0 font-mono text-secondary ml-4">TS</span>
+</div>
+</div>
+<!-- Snippet Card 3: Golang Redis Rate Limiter -->
+<div class="bg-surface-container-lowest rounded-sm shadow-sm overflow-hidden" data-type="snippet">
+<div class="px-5 py-3 bg-surface-container flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 truncate">
+<span class="material-symbols-outlined text-[18px] text-primary">speed</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">rate-limiter-redis.go</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-1.5 py-0.5 bg-surface-container-high rounded-sm">Golang · Middleware</span>
+</div>
+<button class="shrink-0 px-2.5 py-1 bg-surface-container-lowest hover:bg-surface-dim text-on-surface font-label-sm text-label-sm rounded-sm shadow-sm flex items-center gap-1 transition-colors" onclick="copyCode(this, 'snippet-code-3')" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>Copy Snippet</span>
+</button>
+</div>
+<pre class="p-5 overflow-x-auto text-[13px] leading-relaxed font-label-md bg-[#1e201e] text-[#f6f4e1] selection:bg-primary selection:text-on-primary"><code id="snippet-code-3"><span class="text-[#70d6d8]">func</span> <span class="text-[#8df3f5]">SlidingWindowLimiter</span>(rdb *redis.Client, limit <span class="text-[#70d6d8]">int64</span>) gin.HandlerFunc {
+    <span class="text-[#70d6d8]">return func</span>(c *gin.Context) {
+        ip := c.ClientIP()
+        now := time.Now().UnixNano()
+        <span class="text-[#5b5b64]">// sliding window logic with atomic multi-exec</span>
+        c.Next()
+    }
+}</code></pre>
+<div class="px-5 py-3 bg-surface-container-low flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="truncate">Atomic sliding window rate limiting for public endpoints to prevent abusive scraping cycles.</span>
+<span class="font-label-sm text-label-sm shrink-0 font-mono text-secondary ml-4">GO</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right 4 Columns: Bookshelf, Author Commentary & Craft Notes -->
+<aside class="lg:col-span-4 space-y-8">
+<!-- Author's Desk Card -->
+<div class="bg-surface-container-lowest p-6 rounded-sm shadow-sm space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-sm bg-primary flex items-center justify-center text-on-primary font-headline-sm font-bold shadow-sm">
+            IC
+          </div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">Irvan Cahya Nugraha</div>
+<div class="font-label-sm text-label-sm text-secondary">Writing Desk · Cloud Craftsman</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          This digital notebook is published intentionally without aggressive analytics or advertisement scripts. It operates like an archival binder: ideas are revised in public as knowledge deepens.
+        </p>
+<div class="pt-2 flex items-center gap-4 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            RSS Available
+          </span>
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Markdown Backed
+          </span>
+</div>
+</div>
+<!-- Currently Reading / Bookshelf Section -->
+<div class="bg-surface-container-lowest p-6 rounded-sm shadow-sm space-y-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">local_library</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Curated Bookshelf</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Reading</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Volumes currently resting on the desk that actively inform architectural decisions, distributed systems trade-offs, and software design principles.
+        </p>
+<!-- Book 1 -->
+<div class="p-3.5 bg-surface-container-low rounded-sm space-y-1.5">
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-[15px] font-bold leading-snug">Designing Data-Intensive Applications</h4>
+<span class="px-1.5 py-0.5 bg-primary/10 text-primary font-label-sm text-label-sm rounded-sm shrink-0">In Progress</span>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">Martin Kleppmann · O'Reilly Media</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px] pt-1">
+            Revisiting replication logs, consensus protocols, and partition tolerance models.
+          </p>
+<div class="w-full bg-surface-dim h-1 rounded-full overflow-hidden mt-2">
+<div class="bg-primary h-full w-[68%]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] font-label-sm text-on-surface-variant pt-0.5">
+<span>Chapter 9: Consistency</span>
+<span>68% read</span>
+</div>
+</div>
+<!-- Book 2 -->
+<div class="p-3.5 bg-surface-container-low rounded-sm space-y-1.5">
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-[15px] font-bold leading-snug">The Pragmatic Programmer</h4>
+<span class="px-1.5 py-0.5 bg-secondary/15 text-secondary font-label-sm text-label-sm rounded-sm shrink-0">Annual Re-read</span>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">David Thomas & Andrew Hunt</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px] pt-1">
+            Timeless heuristics on orthogonal architecture, tracer bullets, and pragmatic craftsmanship.
+          </p>
+<div class="w-full bg-surface-dim h-1 rounded-full overflow-hidden mt-2">
+<div class="bg-secondary h-full w-[100%]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] font-label-sm text-on-surface-variant pt-0.5">
+<span>Finished 20th Anniv. Edition</span>
+<span>100% completed</span>
+</div>
+</div>
+<!-- Book 3 -->
+<div class="p-3.5 bg-surface-container-low rounded-sm space-y-1.5">
+<div class="flex items-start justify-between gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-[15px] font-bold leading-snug">Clean Architecture</h4>
+<span class="px-1.5 py-0.5 bg-surface-dim text-on-surface-variant font-label-sm text-label-sm rounded-sm shrink-0">Reference Shelf</span>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">Robert C. Martin</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px] pt-1">
+            Boundary separation rules, component cohesion principles, and inversion of dependencies.
+          </p>
+</div>
+</div>
+<!-- Editorial Visual Break: Curated Desk Atmosphere Image -->
+<div class="bg-surface-container-lowest p-4 rounded-sm shadow-sm space-y-3">
+<div class="relative w-full h-44 rounded-sm overflow-hidden bg-surface-container">
+<img alt="Engineer's desk sketchbook" class="w-full h-full object-cover grayscale contrast-125 opacity-90 hover:scale-105 transition-transform duration-500" data-alt="An editorial close-up photograph of an engineer's wooden desk with a ceramic cup of warm tea, an open archival notebook filled with architectural diagram sketches and handwritten code notes, accompanied by a subtle mechanical keyboard in warm ambient light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGUGUCtlBA_1cK8s7xMNLqs2wksjT92u5AVvNvSFsNWGA4pS8R-AL9LALNBXlhEPvxROcVBEHtRJdra4-NLd6SHZ4B_KILqOtsLlv3Hv3WSurDmlM7bzfa5Lks1B82Ehz3XRyTXaHHd8swCGQVpZHUy5qAEuM4UlKGSEK9GMibPtVyjDZ7Y1lQVNsTrs6MHU2dGb8EonvEFVE5SkZY_GtuKSRGuSqq_91b0AC7xQ"/>
+<div class="absolute bottom-2 left-2 px-2 py-0.5 bg-[#1c1c11]/80 text-[#fcfae7] font-label-sm text-label-sm rounded-sm backdrop-blur-xs">
+            Desk Archetype 04 · Jakarta
+          </div>
+</div>
+<div class="text-[12px] font-label-sm text-on-surface-variant leading-relaxed">
+          "The fastest code is the line never written; the clearest architecture is the diagram you can explain with a single pen stroke."
+        </div>
+</div>
+<!-- Quick Topic Tags Box -->
+<div class="p-5 bg-surface-container rounded-sm space-y-3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Indexed Tags</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm rounded-sm shadow-xs">#AzureCloud</span>
+<span class="px-2 py-1 bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm rounded-sm shadow-xs">#GoLang</span>
+<span class="px-2 py-1 bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm rounded-sm shadow-xs">#Architecture</span>
+<span class="px-2 py-1 bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm rounded-sm shadow-xs">#TypeScript</span>
+<span class="px-2 py-1 bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm rounded-sm shadow-xs">#TailwindCSS</span>
+<span class="px-2 py-1 bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm rounded-sm shadow-xs">#IndonesianTech</span>
+<span class="px-2 py-1 bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm rounded-sm shadow-xs">#Docker</span>
+</div>
+</div>
+</aside>
+</div>
+<!-- Micro-interaction script for tabs and snippet copying -->
+<script>
+    function copyCode(btn, codeId) {
+      const codeElem = document.getElementById(codeId);
+      if (!codeElem) return;
+      const text = codeElem.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-outlined text-[14px] text-primary">check</span><span class="text-primary font-semibold">Copied!</span>';
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+        }, 2000);
+      }).catch(err => {
+        console.error('Clipboard copy failed', err);
+      });
+    }
+
+    // Filter switching logic
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        // Toggle tab styles
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.classList.remove('bg-secondary', 'text-surface');
+          t.classList.add('text-on-surface-variant');
+        });
+        this.classList.add('bg-secondary', 'text-surface');
+        this.classList.remove('text-on-surface-variant');
+
+        const filter = this.getAttribute('data-filter');
+        const articlesGroup = document.getElementById('articles-group');
+        const snippetsGroup = document.getElementById('snippets-group');
+
+        if (filter === 'all') {
+          articlesGroup.style.display = 'block';
+          snippetsGroup.style.display = 'block';
+        } else if (filter === 'articles') {
+          articlesGroup.style.display = 'block';
+          snippetsGroup.style.display = 'none';
+        } else if (filter === 'snippets') {
+          articlesGroup.style.display = 'none';
+          snippetsGroup.style.display = 'block';
+        }
+      });
+    });
+  </script>
+</div></div></main><footer class="w-full bg-[#4b352a] text-[#fcfae7] border-t-2 border-primary mt-auto"><div class="max-w-[1180px] mx-auto px-4 md:px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"><div class="space-y-2"><div class="flex items-center gap-3"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-[#fcfae7]">cahya.id</span><span class="font-label-sm text-label-sm text-[#dcdbc8] uppercase tracking-wider px-2 py-0.5 border border-[#72594c] rounded">Archival Node</span></div><p class="font-body-sm text-body-sm text-[#e5e3d1] max-w-md">Personal editorial cabinet, software craft portfolio, and architectural thought stream curated by Irvan Cahya Nugraha.</p></div><div class="flex flex-col md:items-end gap-3"><div class="flex items-center gap-2 font-label-sm text-label-sm text-[#e5e3d1]"><span class="inline-block w-2 h-2 rounded-full bg-primary-fixed"></span><span>ALL SYSTEMS OPERATIONAL · JAKARTA UTC+7</span></div><div class="font-label-sm text-label-sm text-[#c7c5d0]">© 2025 Irvan Cahya Nugraha · Made with craft and tea</div><div class="flex items-center gap-4 text-[#e5e3d1] font-label-sm text-label-sm pt-1"><a class="underline underline-offset-4 decoration-[#72594c] hover:text-primary-fixed transition-colors" data-path="notebook" href="#">Colophon</a><a class="underline underline-offset-4 decoration-[#72594c] hover:text-primary-fixed transition-colors" data-path="about" href="#">Curriculum Vitae</a><a class="underline underline-offset-4 decoration-[#72594c] hover:text-primary-fixed transition-colors" data-path="guest-book" href="#">Leave Note</a></div></div></div></footer></body></html>
