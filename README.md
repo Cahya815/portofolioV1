@@ -1,4 +1,4 @@
-# cahya.id — Irvan Cahya Nugraha (`@Cahya815`)
+# irvan.id — Irvan Cahya Nugraha (`@Cahya815`)
 
 Portofolio editorial dengan Vite + React + TypeScript + Tailwind CSS v4, disiapkan untuk deployment serverless penuh di **Microsoft Azure Static Web Apps** + **Azure Functions v4 (TypeScript)** + **PostgreSQL (Supabase / Azure PostgreSQL)**.
 
@@ -40,6 +40,6 @@ npx @azure/static-web-apps-cli start http://localhost:3000 --run "npm run dev" -
    - **App location:** `/`
    - **Api location:** `api`
    - **Output location:** `dist`
-   *(Workflow otomatis sudah tersedia di `.github/workflows/azure-static-web-apps.yml` — cukup isi secret `AZURE_STATIC_WEB_APPS_API_TOKEN` di GitHub Settings → Secrets if deploying via workflow.)*
+   *(Azure Portal akan otomatis membuatkan 1 file workflow GitHub Actions + secret deployment token di repository kamu, tanpa setting manual.)*
 3. *(Opsional saat Supabase siap)* Buat project Supabase → jalankan `api/schema.sql` → masukkan `DATABASE_URL` di **Azure Portal → Static Web App → Environment variables**.
 4. *(Nanti saat migrasi ke Azure Database for PostgreSQL)* Buat server PostgreSQL di Azure, jalankan `api/schema.sql`, lalu ganti nilai `DATABASE_URL` tanpa mengubah kode backend.

@@ -20,8 +20,8 @@ import { NotebookPage } from './pages/NotebookPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import type { ArticleItem, GuestBookEntry, ProjectItem, RouteId, ThemeId } from './types';
 
-const ROUTE_STORAGE_KEY = 'cahya-id-theme';
-const GUESTBOOK_STORAGE_KEY = 'cahya-id-guestbook-custom';
+const ROUTE_STORAGE_KEY = 'irvan-id-theme';
+const GUESTBOOK_STORAGE_KEY = 'irvan-id-guestbook-custom';
 
 export default function App() {
   const [route, setRoute] = useState<RouteId>('home');

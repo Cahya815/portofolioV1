@@ -81,7 +81,7 @@ export function Header({
             Personal Edition
           </span>
           <span className="font-display text-xl font-bold tracking-tight text-on-surface group-hover:text-primary transition-colors">
-            cahya<span className="text-primary">.id</span>
+            irvan<span className="text-primary">.id</span>
           </span>
         </button>
 

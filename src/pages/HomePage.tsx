@@ -96,7 +96,7 @@ export function HomePage({
             className="font-display text-4xl sm:text-5xl md:text-[3.5rem] text-on-surface font-extrabold tracking-tight mb-6 leading-[1.1]"
             style={{ textWrap: 'balance' }}
           >
-            I&apos;m Cahya. Welcome to my digital home.
+            I&apos;m Irvan. Welcome to my digital home.
           </h1>
 
           <div className="min-h-[2.5rem] flex flex-wrap items-center gap-2 mb-8">

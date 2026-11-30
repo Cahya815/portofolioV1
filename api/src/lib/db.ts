@@ -53,14 +53,14 @@ function formatTimeAgo(date: Date): string {
 const memoryStore: GuestBookApiEntry[] = [
   {
     id: 'azure-seed-1',
-    initials: 'IC',
-    name: 'Irvan Cahya',
+    initials: 'IR',
+    name: 'Irvan',
     handle: '@Cahya815',
     timeAgo: 'Pinned',
     timestamp: Math.floor(Date.UTC(2026, 10, 28, 10, 0, 0) / 1000),
     message: 'Welcome to my digital corner! Sign in with GitHub to leave a message on the wall.',
     node: 'ID-JOG',
-    sha: 'cahya01',
+    sha: 'irvan01',
     avatarVariant: 'primary',
   },
 ];

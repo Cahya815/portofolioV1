@@ -18,7 +18,7 @@ export function PageWipeCurtain({ phase, label }: PageWipeCurtainProps) {
         <div className="flex flex-col items-center gap-3 px-6 text-center">
           <div className="flex items-center gap-2.5 font-mono text-[13px] text-secondary tracking-widest uppercase">
             <span className="w-2.5 h-2.5 rounded-full bg-primary animate-ping" />
-            <span className="font-bold text-on-surface">cahya.id</span>
+            <span className="font-bold text-on-surface">irvan.id</span>
             <span className="text-primary font-mono">//</span>
             <span className="text-on-surface-variant">{label}</span>
           </div>

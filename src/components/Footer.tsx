@@ -70,7 +70,7 @@ export function Footer({ onNavigate }: FooterProps) {
               }}
             >
               <span>LinkedIn</span>
-              <span className="text-[11px] opacity-80">in/cahya</span>
+              <span className="text-[11px] opacity-80">in/irvan</span>
             </a>
             <a
               href="https://x.com"
@@ -83,7 +83,7 @@ export function Footer({ onNavigate }: FooterProps) {
               }}
             >
               <span>Twitter/X</span>
-              <span className="text-[11px] opacity-80">@cahya</span>
+              <span className="text-[11px] opacity-80">@irvan</span>
             </a>
             <a
               href="mailto:irvancahyanugraha@gmail.com"

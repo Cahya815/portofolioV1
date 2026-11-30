@@ -1,9 +1,12 @@
 {
-  "name": "cahya-portfolio-api",
+  "name": "irvan-portfolio-api",
   "version": "1.0.0",
   "private": true,
   "description": "Azure Functions v4 TypeScript backend for portofolioV1 Guest Book.",
   "main": "dist/src/functions/*.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",

@@ -293,7 +293,7 @@ export const ARTICLES: ArticleItem[] = [
     paragraphs: [
       'Banyak engineer backend menganggap pekerjaan selesai begitu endpoint mengembalikan HTTP 200 OK dengan payload JSON yang valid. Padahal, cara kita merancang struktur respons API sangat menentukan seberapa tenang, jujur, dan hangat pengalaman pengguna di layar.',
       'Ketika latency melonjak atau validasi gagal, pesan error seperti "Internal Server Error" memaksa UI menampilkan keadaan yang dingin dan membingungkan. Dengan mendefinisikan error envelope yang konsisten menggunakan skema Zod dan kode konteks yang manusiawi, frontend dapat merespons dengan mikro-interaksi yang membantu.',
-      'Di proyek Guest Book cahya.id, setiap request divalidasi di batas edge sebelum menyentuh database Neon PostgreSQL. Pendekatan ini menjaga antarmuka tetap responsif di bawah 140ms sembari mempertahankan integritas data.',
+      'Di proyek Guest Book irvan.id, setiap request divalidasi di batas edge sebelum menyentuh database Neon PostgreSQL. Pendekatan ini menjaga antarmuka tetap responsif di bawah 140ms sembari mempertahankan integritas data.',
     ],
     keyTakeaways: [
       'Desain kontrak API dengan empati terhadap state loading, empty, dan error di frontend.',
@@ -551,7 +551,7 @@ export type GuestNote = z.infer<typeof GuestNoteSchema>;`,
 param location string = 'eastasia'
 
 resource swa 'Microsoft.Web/staticSites@2022-09-01' = {
-  name: 'stapp-\${environmentName}-cahya-001'
+  name: 'stapp-\${environmentName}-irvan-001'
   location: location
   sku: {
     name: environmentName == 'prod' ? 'Standard' : 'Free'
