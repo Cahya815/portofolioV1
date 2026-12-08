@@ -557,7 +557,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
   const downloadPlainCv = () => {
     const cvText = `IRVAN CAHYA NUGRAHA (@Cahya815)
-Yogyakarta, Indonesia | irvancahya.dev@gmail.com | https://github.com/Cahya815
+Klaten, Jawa Tengah, Indonesia | irvancahya.dev@gmail.com | https://github.com/Cahya815
 
 EDUCATION
 Universitas Teknologi Digital Yogyakarta (UTDI) — B.Sc. Computer Science (2022 - Present)
@@ -607,7 +607,7 @@ Frontend & Creative: Next.js 15, React, Tailwind CSS, Unity 2D (C# / HLSL)
               Irvan Cahya Nugraha
             </h2>
             <p className="font-mono text-xs text-on-surface-variant mt-1">
-              Yogyakarta, ID · irvancahya.dev@gmail.com · @Cahya815
+              Klaten, Jawa Tengah · irvancahya.dev@gmail.com · @Cahya815
             </p>
           </div>
           <button

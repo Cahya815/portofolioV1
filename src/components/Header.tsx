@@ -1,18 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Menu, PlayCircle, User, X } from 'lucide-react';
+import { Menu, User, X } from 'lucide-react';
 import type { RouteId, ThemeId } from '../types';
 
 interface HeaderProps {
   currentRoute: RouteId;
   onNavigate: (route: RouteId) => void;
-  onReplayWipe: () => void;
   theme: ThemeId;
   onThemeChange: (theme: ThemeId) => void;
   guestBookCount: number;
 }
 
 const NAV_ITEMS: Array<{ id: RouteId; label: string }> = [
-  { id: 'home', label: '00 Home' },
   { id: 'projects', label: '01 Projects' },
   { id: 'notebook', label: '02 Notebook' },
   { id: 'about', label: '03 About' },
@@ -30,7 +28,6 @@ const THEMES: Array<{ id: ThemeId; label: string; swatchClass: string }> = [
 export function Header({
   currentRoute,
   onNavigate,
-  onReplayWipe,
   theme,
   onThemeChange,
   guestBookCount,
@@ -112,16 +109,6 @@ export function Header({
 
         {/* Zone 3: Interactive Actions & Theme Switcher */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onReplayWipe}
-            title="Replay Page Wipe Transition"
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface transition-colors rounded cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <PlayCircle className="w-3.5 h-3.5 text-primary" />
-            <span>Replay Wipe</span>
-          </button>
-
           <button
             type="button"
             onClick={() => handleNavClick('guest-book')}
@@ -219,17 +206,6 @@ export function Header({
                 />
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onReplayWipe();
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs uppercase bg-surface-container border border-outline-variant rounded text-on-surface"
-            >
-              <PlayCircle className="w-3.5 h-3.5 text-primary" />
-              <span>Replay Wipe</span>
-            </button>
           </div>
         </div>
       )}

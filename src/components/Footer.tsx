@@ -37,7 +37,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   color: 'var(--color-footer-text)',
                 }}
               >
-                Open for Artifacts &amp; Writing · Yogyakarta UTC+7
+                Open for Artifacts &amp; Writing · Klaten, Jawa Tengah UTC+7
               </span>
             </div>
           </div>

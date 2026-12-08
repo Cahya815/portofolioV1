@@ -28,14 +28,6 @@ export interface ProjectItem {
   };
 }
 
-export interface OpenSourceRepo {
-  name: string;
-  language: string;
-  stars: number;
-  description: string;
-  url: string;
-}
-
 export interface ArticleItem {
   id: string;
   refId: string;

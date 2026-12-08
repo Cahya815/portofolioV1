@@ -10,7 +10,6 @@ import {
 import { PageWipeCurtain } from './components/PageWipeCurtain';
 import {
   ARCHIVAL_GUESTBOOK_ENTRIES,
-  BASE_GUESTBOOK_EPOCH_TOTAL,
   INITIAL_GUESTBOOK_ENTRIES,
 } from './data/portfolioData';
 import { AboutPage } from './pages/AboutPage';
@@ -166,10 +165,6 @@ export default function App() {
     [route, triggerWipe]
   );
 
-  const handleReplayWipe = useCallback(() => {
-    triggerWipe('replaying wipe transition');
-  }, [triggerWipe]);
-
   const handleAddGuestBookEntry = async (payload: {
     name: string;
     handle: string;
@@ -226,12 +221,16 @@ export default function App() {
   };
 
   const liveEntries = serverEntries ?? customEntries;
-  const allEntries = [
-    ...liveEntries,
-    ...INITIAL_GUESTBOOK_ENTRIES,
-    ...(archivalLoaded ? ARCHIVAL_GUESTBOOK_ENTRIES : []),
-  ];
-  const totalGuestBookCount = BASE_GUESTBOOK_EPOCH_TOTAL + liveEntries.length;
+  const allEntries =
+    serverEntries !== null
+      ? liveEntries
+      : [
+          ...liveEntries,
+          ...INITIAL_GUESTBOOK_ENTRIES,
+          ...(archivalLoaded ? ARCHIVAL_GUESTBOOK_ENTRIES : []),
+        ];
+  const totalGuestBookCount = allEntries.length;
+  const hasMoreArchival = serverEntries === null && ARCHIVAL_GUESTBOOK_ENTRIES.length > 0 && !archivalLoaded;
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-sans antialiased selection:bg-primary selection:text-on-primary transition-colors duration-200">
@@ -240,7 +239,6 @@ export default function App() {
       <Header
         currentRoute={route}
         onNavigate={handleNavigate}
-        onReplayWipe={handleReplayWipe}
         theme={theme}
         onThemeChange={setTheme}
         guestBookCount={totalGuestBookCount}
@@ -273,7 +271,7 @@ export default function App() {
               <GuestBookPage
                 entries={allEntries}
                 totalCount={totalGuestBookCount}
-                hasMoreArchival={!archivalLoaded}
+                hasMoreArchival={hasMoreArchival}
                 authUser={authUser}
                 authChecked={authChecked}
                 storageMode={storageMode}

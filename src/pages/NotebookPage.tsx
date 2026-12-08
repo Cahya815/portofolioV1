@@ -84,7 +84,7 @@ export function NotebookPage({ onOpenArticle }: NotebookPageProps) {
           </h1>
           <p className="text-lg text-on-surface-variant pt-2 max-w-xl leading-relaxed">
             Reflections on cloud engineering, software craftsmanship, minimalist design systems, and
-            modular backend code. Written between Yogyakarta and cloud consoles.
+            modular backend code. Written between Klaten, Jawa Tengah and cloud consoles.
           </p>
         </div>
 
@@ -440,11 +440,11 @@ export function NotebookPage({ onOpenArticle }: NotebookPageProps) {
               <ResilientImage
                 src={IMAGES.sketchbook}
                 alt="An editorial close-up photograph of an engineer's wooden desk with a ceramic cup of warm tea and an open archival notebook"
-                fallbackLabel="Desk Archetype 04 · Yogyakarta"
+                fallbackLabel="Desk Archetype 04 · Klaten"
                 className="w-full h-full object-cover grayscale contrast-125 opacity-90 hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute bottom-2 left-2 px-2.5 py-1 bg-[#1c1c11]/85 text-[#fcfae7] font-mono text-[11px] rounded">
-                Desk Archetype 04 · Yogyakarta
+                Desk Archetype 04 · Klaten
               </div>
             </div>
             <p className="text-xs font-mono text-on-surface-variant leading-relaxed">

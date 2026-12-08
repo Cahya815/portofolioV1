@@ -4,14 +4,11 @@ import {
   ArrowUpRight,
   Clock,
   Code2,
-  Folder,
   Mail,
-  PlayCircle,
   Search,
-  Star,
   Terminal,
 } from 'lucide-react';
-import { OPEN_SOURCE_REPOS, PROJECTS } from '../data/portfolioData';
+import { PROJECTS } from '../data/portfolioData';
 import type { ProjectItem, RouteId } from '../types';
 
 interface ProjectsPageProps {
@@ -23,11 +20,23 @@ interface ProjectsPageProps {
 type FilterKey = 'all' | 'cloud' | 'backend' | 'fullstack' | 'games';
 
 const FILTERS: Array<{ key: FilterKey; label: string }> = [
-  { key: 'all', label: 'All (12)' },
-  { key: 'cloud', label: 'Cloud & DevOps (4)' },
-  { key: 'backend', label: 'Backend APIs (5)' },
-  { key: 'fullstack', label: 'Full-Stack (3)' },
-  { key: 'games', label: 'Game & Tinkering (2)' },
+  { key: 'all', label: `All (${PROJECTS.length})` },
+  {
+    key: 'cloud',
+    label: `Cloud (${PROJECTS.filter((p) => p.tags.includes('cloud')).length})`,
+  },
+  {
+    key: 'backend',
+    label: `Backend APIs (${PROJECTS.filter((p) => p.tags.includes('backend')).length})`,
+  },
+  {
+    key: 'fullstack',
+    label: `Web & Full-Stack (${PROJECTS.filter((p) => p.tags.includes('fullstack')).length})`,
+  },
+  {
+    key: 'games',
+    label: `Unity & Games (${PROJECTS.filter((p) => p.tags.includes('games')).length})`,
+  },
 ];
 
 export function ProjectsPage({
@@ -67,17 +76,6 @@ export function ProjectsPage({
   const flagship = filteredProjects.find((p) => p.isFlagship);
   const secondaryCards = filteredProjects.filter((p) => !p.isFlagship);
 
-  const filteredRepos = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return OPEN_SOURCE_REPOS;
-    return OPEN_SOURCE_REPOS.filter(
-      (r) =>
-        r.name.toLowerCase().includes(q) ||
-        r.language.toLowerCase().includes(q) ||
-        r.description.toLowerCase().includes(q)
-    );
-  }, [query]);
-
   return (
     <div className="flex flex-col w-full px-4 sm:px-6 md:px-8">
       {/* Top Header */}
@@ -95,27 +93,26 @@ export function ProjectsPage({
               <span className="text-primary italic font-semibold">Case Studies.</span>
             </h1>
             <p className="text-lg text-on-surface-variant max-w-2xl leading-relaxed">
-              A curated index of backend microservices, full-stack applications, cloud
-              infrastructure blueprints, and creative engineering experiments crafted by Irvan Cahya
-              Nugraha.
+              Real repositories built across backend APIs, serverless cloud deployments, campus
+              web portals, and Unity experiments by Irvan Cahya Nugraha.
             </p>
           </div>
 
           <div className="flex items-center gap-6 p-4 bg-surface-container rounded-lg border border-outline-variant shrink-0">
             <div className="space-y-1">
               <div className="font-mono text-[11px] text-on-surface-variant uppercase">
-                Index Nodes
+                Verified Repos
               </div>
               <div className="font-display text-lg font-bold text-on-surface tabular-nums">
-                12 Artifacts
+                {PROJECTS.length} Projects
               </div>
             </div>
             <div className="w-px h-8 bg-outline-variant" />
             <div className="space-y-1">
               <div className="font-mono text-[11px] text-on-surface-variant uppercase">
-                Affiliation
+                Location
               </div>
-              <div className="font-display text-lg font-bold text-secondary">UTDI Yogya</div>
+              <div className="font-display text-lg font-bold text-secondary">Klaten · UTDI</div>
             </div>
           </div>
         </div>
@@ -277,7 +274,7 @@ export function ProjectsPage({
                     }}
                   >
                     <div className="flex items-center justify-between border-b border-white/15 pb-3">
-                      <span className="opacity-85">azure-swa.workflow.yml</span>
+                      <span className="opacity-85">azure-swa-deploy.yml</span>
                       <span className="text-[10px] uppercase tracking-wider opacity-75">
                         GitHub Actions
                       </span>
@@ -288,18 +285,16 @@ export function ProjectsPage({
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build SWA Client & API
-        uses: Azure/static-web-apps-deploy@v1
+      - uses: Azure/static-web-apps-deploy@v1
         with:
-          app_location: "/"
+          app_location: "dist"
           api_location: "api"
-          output_location: ".next"
-        env:
-          DATABASE_URL: \${{ secrets.NEON_DATABASE_URL }}`}</code>
+          skip_app_build: true
+          skip_api_build: true`}</code>
                     </pre>
                     <div className="pt-3 border-t border-white/15 flex items-center justify-between text-[11px] opacity-80">
-                      <span>SWA Edge Route Active</span>
-                      <span className="tabular-nums">Neon Pool: 4/10 OK</span>
+                      <span>Azure SWA + Functions v4</span>
+                      <span className="tabular-nums">Node 22 · PG Ready</span>
                     </div>
                   </div>
 
@@ -311,9 +306,9 @@ export function ProjectsPage({
                       <span className="text-primary font-semibold">Schema Validated</span>
                     </div>
                     <div className="p-3 bg-surface-container-lowest border border-outline-variant rounded font-mono text-[11px] text-on-surface space-y-1">
-                      <div className="text-primary">GuestbookEntrySchema.parse(payload);</div>
+                      <div className="text-primary">GuestbookPayloadSchema.safeParse(rawBody);</div>
                       <div className="text-on-surface-variant">
-                        Sanitized string length: [2, 280]
+                        Sanitized note length: [5, 500] chars
                       </div>
                     </div>
                   </div>
@@ -349,20 +344,18 @@ export function ProjectsPage({
                       </p>
                     </div>
 
-                    {/* Specific Architectural Visuals matching the Stitch design */}
-                    {project.id === 'go-nodejs-microservices' && (
+                    {/* Visual previews grounded in actual repo files */}
+                    {project.id === 'mini-pos-inventory-api' && (
                       <div className="p-4 bg-surface-container border border-outline-variant rounded-lg">
                         <div className="flex items-center justify-between text-on-surface-variant font-mono text-[11px] mb-3">
-                          <span>PIPELINE ARCHITECTURE</span>
-                          <span className="text-primary font-semibold tabular-nums">
-                            1,850 req/sec
-                          </span>
+                          <span>STOCKFLOW API PIPELINE</span>
+                          <span className="text-primary font-semibold">Swagger + Jest</span>
                         </div>
                         <svg
                           className="w-full h-16 text-primary"
                           fill="none"
                           viewBox="0 0 340 60"
-                          aria-label="Gateway to Gin Core to Redis to Postgres pipeline diagram"
+                          aria-label="Express to Zod to JWT to Prisma pipeline diagram"
                         >
                           <rect
                             className="fill-surface-container-lowest stroke-current"
@@ -380,7 +373,7 @@ export function ProjectsPage({
                             x="32"
                             y="34"
                           >
-                            Gateway
+                            Express
                           </text>
                           <path d="M64 30H100" stroke="currentColor" strokeDasharray="3 3" />
                           <rect
@@ -399,7 +392,7 @@ export function ProjectsPage({
                             x="134"
                             y="34"
                           >
-                            Gin Core
+                            JWT + Zod
                           </text>
                           <path d="M168 30H204" stroke="currentColor" strokeWidth="1.5" />
                           <rect
@@ -418,7 +411,7 @@ export function ProjectsPage({
                             x="234"
                             y="34"
                           >
-                            Redis
+                            Prisma
                           </text>
                           <path d="M264 30H300" stroke="currentColor" strokeWidth="1.5" />
                           <circle
@@ -435,52 +428,51 @@ export function ProjectsPage({
                             x="316"
                             y="33"
                           >
-                            PG
+                            DB
                           </text>
                         </svg>
                       </div>
                     )}
 
-                    {project.id === 'unity-2d-indie-sandbox' && (
+                    {project.id === 'gamedev-unity-project' && (
                       <div className="h-28 rounded-lg overflow-hidden relative bg-gradient-to-r from-[#4b352a] to-[#006768] flex items-center justify-center p-4">
                         <div className="relative text-center text-[#fcfae7] space-y-1">
                           <span className="font-mono text-[10px] uppercase tracking-widest opacity-85 block">
-                            HLSL Lighting Shader
+                            Unity C# · Express 4 REST API
                           </span>
                           <div className="font-display text-lg font-bold">
-                            Dynamic 2D Normal Map Pass
+                            Mission Save &amp; Telemetry Service
                           </div>
                         </div>
                       </div>
                     )}
 
-                    {project.id === 'azure-bicep-iac-blueprint' && (
+                    {project.id === 'cf-workers-guestbook' && (
                       <div className="bg-surface-container border border-outline-variant p-4 rounded-lg font-mono text-xs text-on-surface space-y-1 overflow-x-auto">
-                        <div className="text-secondary font-semibold">
-                          resource swa &apos;Microsoft.Web/staticSites@2022-09-01&apos; = &#123;
+                        <div className="text-secondary font-semibold">// wrangler.jsonc</div>
+                        <div className="pl-2 text-on-surface-variant">
+                          &quot;main&quot;: &quot;src/index.ts&quot;,
                         </div>
-                        <div className="pl-4 text-on-surface-variant">
-                          name: &apos;stapp-$&#123;environmentName&#125;-001&apos;
+                        <div className="pl-2 text-on-surface-variant">
+                          &quot;assets&quot;: &#123; &quot;directory&quot;: &quot;./public&quot; &#125;,
                         </div>
-                        <div className="pl-4 text-on-surface-variant">location: location</div>
-                        <div className="pl-4 text-primary">
-                          sku: &#123; name: &apos;Free&apos;, tier: &apos;Free&apos; &#125;
+                        <div className="pl-2 text-primary">
+                          &quot;kv_namespaces&quot;: [&#123; &quot;binding&quot;: &quot;NOTES_KV&quot; &#125;]
                         </div>
-                        <div className="text-secondary">&#125;</div>
                       </div>
                     )}
 
-                    {project.id === 'event-driven-webhook-gateway' && (
+                    {project.id === 'portal-utdi' && (
                       <div className="p-4 bg-surface-container border border-outline-variant rounded-lg space-y-2">
                         <div className="flex items-center justify-between font-mono text-xs">
                           <span className="text-secondary uppercase font-semibold">
-                            Delivery Reliability
+                            WkwkOfficial/PORTAL-UTDI
                           </span>
-                          <span className="text-primary font-bold tabular-nums">99.98%</span>
+                          <span className="text-primary font-bold">Laravel + Blade</span>
                         </div>
-                        <div className="w-full bg-surface-dim h-1.5 rounded-full overflow-hidden">
-                          <div className="bg-primary h-full w-[99.98%]" />
-                        </div>
+                        <p className="font-mono text-[11px] text-on-surface-variant">
+                          Campus shortcuts, instant search, FAQ, and admin dashboard.
+                        </p>
                       </div>
                     )}
 
@@ -504,26 +496,15 @@ export function ProjectsPage({
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
 
-                    {project.isPlayableDemo ? (
-                      <button
-                        type="button"
-                        onClick={onOpenSandbox}
-                        className="font-mono text-xs text-secondary hover:text-primary inline-flex items-center gap-1.5 font-semibold cursor-pointer"
-                      >
-                        <span>Play in Browser</span>
-                        <PlayCircle className="w-4 h-4" />
-                      </button>
-                    ) : (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-mono text-xs text-secondary hover:text-on-surface inline-flex items-center gap-1"
-                      >
-                        <span>GitHub Repo</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono text-xs text-secondary hover:text-on-surface inline-flex items-center gap-1"
+                    >
+                      <span>GitHub Repo</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </article>
               ))}
@@ -531,78 +512,6 @@ export function ProjectsPage({
           )}
         </div>
       )}
-
-      {/* Open Source & Research Repositories Table */}
-      <section className="py-12 md:py-16">
-        <div className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="font-mono text-xs text-secondary uppercase tracking-widest mb-1">
-                Sub-System Registry
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
-                Open Source &amp; Research Repositories
-              </h2>
-            </div>
-            <p className="text-sm text-on-surface-variant max-w-md">
-              Granular tooling, micro-libraries, CLI helpers, and university coursework projects
-              hosted publicly on GitHub.
-            </p>
-          </div>
-
-          <div className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-surface-container-low border-b border-outline-variant font-mono text-[11px] text-on-surface-variant uppercase tracking-wider">
-                    <th className="py-3.5 px-6">Repository</th>
-                    <th className="py-3.5 px-4">Language</th>
-                    <th className="py-3.5 px-4">Stars</th>
-                    <th className="py-3.5 px-6">Description</th>
-                    <th className="py-3.5 px-6 text-right">Access</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-outline-variant text-sm">
-                  {filteredRepos.map((repo) => (
-                    <tr
-                      key={repo.name}
-                      className="hover:bg-surface-container-low transition-colors group"
-                    >
-                      <td className="py-4 px-6 font-mono text-xs font-medium text-on-surface group-hover:text-primary">
-                        <div className="flex items-center gap-2 whitespace-nowrap">
-                          <Folder className="w-4 h-4 text-secondary shrink-0" />
-                          <span>{repo.name}</span>
-                        </div>
-                      </td>
-                      <td className="py-4 px-4 font-mono text-xs text-on-surface-variant whitespace-nowrap">
-                        {repo.language}
-                      </td>
-                      <td className="py-4 px-4 font-mono text-xs text-on-surface-variant tabular-nums whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1">
-                          <Star className="w-3.5 h-3.5 text-secondary" />
-                          <span>{repo.stars}</span>
-                        </span>
-                      </td>
-                      <td className="py-4 px-6 text-on-surface-variant">{repo.description}</td>
-                      <td className="py-4 px-6 text-right whitespace-nowrap">
-                        <a
-                          href={repo.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="font-mono text-xs text-primary hover:underline underline-offset-4 inline-flex items-center gap-1"
-                        >
-                          <span>Code</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Bottom Collaboration Callout */}
       <section className="mb-12 p-8 md:p-12 rounded-2xl bg-surface-container-high border border-outline-variant shadow-sm">

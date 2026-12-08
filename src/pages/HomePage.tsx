@@ -88,7 +88,7 @@ export function HomePage({
               Hello, you found me! ✦
             </span>
             <span className="font-mono text-[11px] text-secondary uppercase tracking-wider">
-              · Yogyakarta, ID
+              · Klaten, Jawa Tengah
             </span>
           </div>
 
@@ -110,9 +110,10 @@ export function HomePage({
           </div>
 
           <p className="text-lg text-on-surface-variant max-w-2xl leading-relaxed mb-10">
-            CS Student (Sem 5 at Universitas Teknologi Digital Yogyakarta), builder of web apps and
-            backend services, tinkerer with Unity, and aspiring cloud engineer. This is where I
-            share what I&apos;m writing, what I&apos;ve built, and a cozy Guest Book for visitors.
+            CS Student (Sem 5 at Universitas Teknologi Digital Indonesia, based in Klaten, Jawa
+            Tengah), builder of web apps and backend APIs, tinkerer with Unity, and cloud
+            explorer. This is where I share what I&apos;m writing, what I&apos;ve built, and a
+            cozy Guest Book for visitors.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -219,7 +220,7 @@ export function HomePage({
             onClick={() => onNavigate('projects')}
             className="w-full px-6 py-4 text-center sm:text-right font-mono text-xs uppercase tracking-wider text-secondary bg-surface-container border border-outline-variant rounded hover:bg-primary hover:text-on-primary transition-colors cursor-pointer"
           >
-            View all 12 artifacts in the curated index →
+            View all {PROJECTS.length} repositories in the curated index →
           </button>
         </div>
       </section>
@@ -406,7 +407,10 @@ export function HomePage({
           </div>
 
           <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-on-surface-variant font-mono text-xs px-2">
-            <span className="tabular-nums">{guestBookTotalCount} entries recorded in current epoch</span>
+            <span className="tabular-nums">
+              {guestBookTotalCount} {guestBookTotalCount === 1 ? 'entry' : 'entries'} recorded in
+              current epoch
+            </span>
             <button
               type="button"
               onClick={() => onNavigate('guest-book')}

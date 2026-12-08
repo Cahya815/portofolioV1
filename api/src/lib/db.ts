@@ -59,7 +59,7 @@ const memoryStore: GuestBookApiEntry[] = [
     timeAgo: 'Pinned',
     timestamp: Math.floor(Date.UTC(2026, 10, 28, 10, 0, 0) / 1000),
     message: 'Welcome to my digital corner! Sign in with GitHub to leave a message on the wall.',
-    node: 'ID-JOG',
+    node: 'ID-KLT',
     sha: 'irvan01',
     avatarVariant: 'primary',
   },

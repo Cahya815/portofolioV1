@@ -68,7 +68,7 @@ export function GuestBookPage({
 }: GuestBookPageProps) {
   const [name, setName] = useState(authUser?.name || 'Visitor');
   const [handle, setHandle] = useState(authUser?.handle || '@visitor');
-  const [node, setNode] = useState('ID-JOG');
+  const [node, setNode] = useState('ID-KLT');
   const [message, setMessage] = useState('');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -380,7 +380,7 @@ export function GuestBookPage({
                   Curated by Irvan
                 </div>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Every greeting is genuinely read over a warm cup of West Java tea.
+                  Every greeting is genuinely read over a warm mug of French press coffee.
                 </p>
               </div>
             </div>
@@ -395,7 +395,7 @@ export function GuestBookPage({
             Signature Wall
           </h2>
           <span className="font-mono text-xs text-on-surface-variant tabular-nums">
-            [ {totalCount} entries recorded in current epoch ]
+            [ {totalCount} {totalCount === 1 ? 'entry' : 'entries'} recorded in current epoch ]
           </span>
         </div>
 
@@ -470,30 +470,18 @@ export function GuestBookPage({
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <button
-            type="button"
-            disabled={!hasMoreArchival}
-            onClick={onLoadMore}
-            className={`inline-flex items-center gap-2 px-8 py-3 bg-surface-container-high border border-outline-variant rounded font-mono text-xs text-on-surface transition-all ${
-              hasMoreArchival
-                ? 'hover:bg-surface-variant hover:border-secondary cursor-pointer'
-                : 'opacity-65 cursor-not-allowed'
-            }`}
-          >
-            {hasMoreArchival ? (
-              <>
-                <span>Load earlier entries (4 archival notes)</span>
-                <ArrowDown className="w-4 h-4" />
-              </>
-            ) : (
-              <>
-                <span>All visible archival entries loaded</span>
-                <CheckCheck className="w-4 h-4 text-primary" />
-              </>
-            )}
-          </button>
-        </div>
+        {hasMoreArchival && (
+          <div className="mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={onLoadMore}
+              className="inline-flex items-center gap-2 px-8 py-3 bg-surface-container-high border border-outline-variant rounded font-mono text-xs text-on-surface transition-all hover:bg-surface-variant hover:border-secondary cursor-pointer"
+            >
+              <span>Load earlier entries</span>
+              <ArrowDown className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Architectural Anatomy Breakdown Banner */}
@@ -515,10 +503,10 @@ export function GuestBookPage({
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center shrink-0 w-full lg:w-auto">
               {[
-                ['Step 01', 'Next.js 15', 'App Router', 'text-on-surface'],
-                ['Step 02', 'Azure Func', 'V4 Isolated', 'text-primary'],
+                ['Step 01', 'React + Vite', 'Azure SWA CDN', 'text-on-surface'],
+                ['Step 02', 'Azure Func', 'V4 TypeScript', 'text-primary'],
                 ['Step 03', 'Zod Schema', 'Strict Typings', 'text-on-surface'],
-                ['Step 04', 'Neon DB', 'Serverless PG', 'text-secondary'],
+                ['Step 04', 'PostgreSQL', 'Supabase Ready', 'text-secondary'],
               ].map(([step, title, sub, tone]) => (
                 <div
                   key={step}
