@@ -73,20 +73,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <span className="text-[11px] opacity-80">in/irvan</span>
             </a>
             <a
-              href="https://x.com"
-              target="_blank"
-              rel="noreferrer"
-              className="font-mono text-[13px] hover:text-primary-fixed transition-colors flex items-center justify-between pb-2 border-b"
-              style={{
-                color: 'var(--color-footer-muted)',
-                borderColor: 'var(--color-footer-border)',
-              }}
-            >
-              <span>Twitter/X</span>
-              <span className="text-[11px] opacity-80">@irvan</span>
-            </a>
-            <a
-              href="mailto:irvancahyanugraha@gmail.com"
+              href="mailto:Icahya815@gmail.com"
               className="font-mono text-[13px] hover:text-primary-fixed transition-colors flex items-center justify-between pb-2 border-b"
               style={{
                 color: 'var(--color-footer-muted)',
@@ -94,7 +81,7 @@ export function Footer({ onNavigate }: FooterProps) {
               }}
             >
               <span>Dispatch</span>
-              <span className="text-[11px] opacity-80">Email</span>
+              <span className="text-[11px] opacity-80">Icahya815@gmail.com</span>
             </a>
           </div>
 

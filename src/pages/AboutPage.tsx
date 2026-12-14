@@ -386,111 +386,13 @@ export function AboutPage({ onNavigate, onOpenResume }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Interactive Activity Heatmap Section */}
-      <section className="pb-16">
-        <div className="bg-surface-container-lowest border border-outline-variant p-6 md:p-8 rounded-xl shadow-sm space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <Terminal className="w-5 h-5 text-primary" />
-                <h2 className="font-display text-xl text-on-surface font-bold">
-                  GitHub Commit Activity &amp; Cadence
-                </h2>
-              </div>
-              <p className="text-sm text-on-surface-variant">
-                Live public repository events for{' '}
-                <code className="bg-surface-container px-1.5 py-0.5 rounded font-mono text-xs text-secondary">
-                  @Cahya815
-                </code>{' '}
-                across the last 90 days (excludes private repos).
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 text-on-surface-variant font-mono text-xs tabular-nums">
-              <span>
-                <strong className="text-on-surface">{totalEvents90d}</strong> Public Events (90d)
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                <strong className="text-on-surface">{publicRepoCount}</strong> Public Repos
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    apiStatus === 'live'
-                      ? 'bg-primary'
-                      : apiStatus === 'loading'
-                        ? 'bg-secondary animate-pulse'
-                        : 'bg-outline'
-                  }`}
-                />
-                <strong className="text-primary">
-                  {apiStatus === 'live'
-                    ? `${activeDays90d} active days (Live)`
-                    : apiStatus === 'loading'
-                      ? 'Fetching GitHub...'
-                      : 'GitHub API limit'}
-                </strong>
-              </span>
-            </div>
-          </div>
-
-          <div className="bg-surface-container-low border border-outline-variant p-4 md:p-6 rounded-lg overflow-x-auto">
-            <div className="min-w-[520px] flex flex-col gap-2">
-              <div className="flex justify-between font-mono text-[11px] text-on-surface-variant mb-1 px-1">
-                {weekMonths.map((m) => (
-                  <span key={m}>{m}</span>
-                ))}
-              </div>
-
-              <div className="grid grid-flow-col grid-rows-7 gap-2 justify-start">
-                {heatmapCells.map((cell) => (
-                  <button
-                    key={cell.index}
-                    type="button"
-                    aria-label={`${cell.dateStr} (${cell.dayName}): ${cell.events} public events`}
-                    onMouseEnter={() => setHoveredCell(cell)}
-                    onFocus={() => setHoveredCell(cell)}
-                    onMouseLeave={() => setHoveredCell(null)}
-                    className={`w-4 h-4 rounded-[3px] transition-transform hover:scale-125 cursor-pointer ${levelBg(
-                      cell.level
-                    )}`}
-                  />
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 font-mono text-xs text-on-surface-variant">
-                <span className="tabular-nums">
-                  {hoveredCell
-                    ? `${hoveredCell.dateStr} (${hoveredCell.dayName}) · ${hoveredCell.events} public events${
-                        hoveredCell.repos.length > 0
-                          ? ` · ${hoveredCell.repos.slice(0, 2).join(', ')}`
-                          : ''
-                      }`
-                    : 'Hover any cell to inspect daily GitHub public activity (90-day window)'}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <span>Less</span>
-                  <span className="w-3.5 h-3.5 rounded-[2px] bg-surface border border-outline-variant/50" />
-                  <span className="w-3.5 h-3.5 rounded-[2px] bg-[#99f6e4]" />
-                  <span className="w-3.5 h-3.5 rounded-[2px] bg-primary" />
-                  <span className="w-3.5 h-3.5 rounded-[2px] bg-[#004f51]" />
-                  <span>More</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Skills & Craft Arsenal */}
       <section className="pb-16">
         <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs uppercase tracking-wider text-secondary">
-                03.2 · Technical Stack
+                03.1 � Technical Stack
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-on-surface font-bold tracking-tight">
                 Skills &amp; Craft Arsenal
@@ -546,14 +448,14 @@ export function AboutPage({ onNavigate, onOpenResume }: AboutPageProps) {
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <div>
               <span className="font-mono text-xs uppercase tracking-wider text-secondary">
-                03.3 · Progression
+                03.2 � Progression
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-on-surface font-bold tracking-tight">
                 Experience &amp; Education
               </h2>
             </div>
             <span className="font-mono text-xs text-on-surface-variant">
-              Continuous Record · 2022 to Present
+              Continuous Record � 2022 � Present
             </span>
           </div>
 
@@ -563,13 +465,13 @@ export function AboutPage({ onNavigate, onOpenResume }: AboutPageProps) {
                 <span className="uppercase tracking-wider text-primary font-bold">
                   Current Academics
                 </span>
-                <span className="text-secondary font-medium tabular-nums">2022 — Present</span>
+                <span className="text-secondary font-medium tabular-nums">2022 � Present</span>
               </div>
               <h3 className="font-display text-xl text-on-surface font-bold">
                 Universitas Teknologi Digital Yogyakarta (UTDI)
               </h3>
               <p className="text-base text-primary font-medium">
-                Bachelor of Computer Science (Informatics) · GPA 3.82
+                Bachelor of Computer Science (Informatics) � GPA 3.82
               </p>
               <p className="text-sm text-on-surface-variant max-w-2xl leading-relaxed">
                 Concentrating on distributed systems, data structures, network protocols, and
@@ -581,43 +483,21 @@ export function AboutPage({ onNavigate, onOpenResume }: AboutPageProps) {
             <div className="relative space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                 <span className="uppercase tracking-wider text-secondary font-bold">
-                  Industry Role
+                  Campus &amp; Community
                 </span>
-                <span className="text-secondary font-medium tabular-nums">2024</span>
+                <span className="text-secondary font-medium tabular-nums">2023 � 2024</span>
               </div>
               <h3 className="font-display text-xl text-on-surface font-bold">
-                Backend Engineering Intern / Freelance Builder
+                Student Staff &amp; Event Committee
               </h3>
               <p className="text-base text-secondary font-medium">
-                Cloud Services &amp; Event-Driven Pipelines
+                Student Staff � Komunitas Gaming Garage
               </p>
               <p className="text-sm text-on-surface-variant max-w-2xl leading-relaxed">
-                Constructed modular webhook aggregators and resilient REST APIs with Dockerized
-                deployments. Reduced asynchronous event ingestion latency and orchestrated
-                continuous testing rigs using GitHub Actions.
+                Pernah menjadi student staff dan aktif di Komunitas Gaming Garage, serta berperan
+                sebagai panitia event di kampus.
               </p>
-            </div>
-
-            <div className="relative space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                <span className="uppercase tracking-wider text-tertiary font-bold">
-                  Leadership &amp; Mentorship
-                </span>
-                <span className="text-secondary font-medium tabular-nums">2023 — 2024</span>
-              </div>
-              <h3 className="font-display text-xl text-on-surface font-bold">
-                Campus Tech Club Core Member
-              </h3>
-              <p className="text-base text-tertiary font-medium">
-                Mentorship Lead · Student Community
-              </p>
-              <p className="text-sm text-on-surface-variant max-w-2xl leading-relaxed">
-                Organized weekly peer coding clinics. Mentored first- and second-year undergraduates
-                on Git branching etiquette, Linux terminal proficiency, shell scripting, and
-                idiomatic TypeScript patterns.
-              </p>
-            </div>
-          </div>
+            </div>          </div>
         </div>
       </section>
 
@@ -685,14 +565,14 @@ export function AboutPage({ onNavigate, onOpenResume }: AboutPageProps) {
                   Direct Dispatch
                 </div>
                 <div className="font-mono text-sm text-[#fcfae7] font-semibold tracking-wide">
-                  irvancahya.dev@gmail.com
+                  Icahya815@gmail.com
                 </div>
               </div>
             </div>
 
             <div className="pt-8 flex flex-wrap items-center gap-3">
               <a
-                href="mailto:irvancahya.dev@gmail.com"
+                href="mailto:Icahya815@gmail.com"
                 className="px-5 py-2.5 bg-primary text-on-primary rounded font-mono text-xs font-medium hover:bg-primary-container transition-colors inline-flex items-center gap-2 shadow-sm whitespace-nowrap"
               >
                 <span>Get in Touch (Email)</span>
@@ -704,7 +584,7 @@ export function AboutPage({ onNavigate, onOpenResume }: AboutPageProps) {
                 className="px-4 py-2.5 bg-[#594236] text-[#fcfae7] rounded font-mono text-xs font-medium hover:bg-[#72594c] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <FileText className="w-4 h-4" />
-                <span>Download CV / Resume</span>
+                <span>Download CV (PDF)</span>
               </button>
               <button
                 type="button"

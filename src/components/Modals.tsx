@@ -555,37 +555,15 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
   if (!open) return null;
 
-  const downloadPlainCv = () => {
-    const cvText = `IRVAN CAHYA NUGRAHA (@Cahya815)
-Klaten, Jawa Tengah, Indonesia | irvancahya.dev@gmail.com | https://github.com/Cahya815
-
-EDUCATION
-Universitas Teknologi Digital Yogyakarta (UTDI) — B.Sc. Computer Science (2022 - Present)
-Semester 5 | GPA: 3.82 / 4.00
-Focus: Distributed Systems, Network Protocols, Cloud Architecture
-
-EXPERIENCE
-Backend Engineering Intern / Freelance Builder (2024)
-- Built modular webhook aggregators and resilient REST APIs in Go & TypeScript with Dockerized deployments.
-- Reduced event ingestion latency and automated CI/CD workflows with GitHub Actions & Azure SWA.
-
-Campus Tech Club Core Member — Mentorship Lead (2023 - 2024)
-- Led weekly peer coding clinics on Git workflows, Linux terminals, and idiomatic TypeScript.
-
-TECHNICAL STACK
-Cloud & Infra: Microsoft Azure (Container Apps, Functions, SWA), Bicep IaC, Docker, Linux, GitHub Actions
-Backend & Data: Go (Golang), TypeScript, Node.js, PostgreSQL (Neon), Prisma, Redis
-Frontend & Creative: Next.js 15, React, Tailwind CSS, Unity 2D (C# / HLSL)
-`;
-    const blob = new Blob([cvText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
+  const downloadCvPdf = () => {
     const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Irvan_Cahya_Nugraha_CV.txt';
+    a.href = '/CV_Irvan_Cahya_Nugraha_ATS_ID.pdf';
+    a.download = 'CV_Irvan_Cahya_Nugraha_ATS_ID.pdf';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
   };
-
   return (
     <div
       className="fixed inset-0 z-[120] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
@@ -643,27 +621,16 @@ Frontend & Creative: Next.js 15, React, Tailwind CSS, Unity 2D (C# / HLSL)
             <div className="space-y-3">
               <div className="p-4 bg-surface-container-low border border-outline-variant rounded-lg">
                 <div className="flex flex-wrap justify-between gap-2 font-semibold text-on-surface">
-                  <span>Backend Engineering Intern / Freelance Builder</span>
-                  <span className="font-mono text-xs text-secondary">2024</span>
+                  <span>Student Staff &amp; Event Committee</span>
+                  <span className="font-mono text-xs text-secondary">2023 � 2024</span>
                 </div>
                 <p className="text-on-surface-variant mt-1 leading-relaxed">
-                  Built modular webhook aggregators, resilient REST APIs in Go &amp; Node.js,
-                  Dockerized services, and automated GitHub Actions CI/CD pipelines.
-                </p>
-              </div>
-              <div className="p-4 bg-surface-container-low border border-outline-variant rounded-lg">
-                <div className="flex flex-wrap justify-between gap-2 font-semibold text-on-surface">
-                  <span>Campus Tech Club Core Member — Mentorship Lead</span>
-                  <span className="font-mono text-xs text-secondary">2023 — 2024</span>
-                </div>
-                <p className="text-on-surface-variant mt-1 leading-relaxed">
-                  Organized weekly peer coding clinics on Git branching, Linux shell proficiency,
-                  and strict TypeScript patterns.
+                  Student staff dan aktif di Komunitas Gaming Garage, serta berperan sebagai panitia
+                  event di kampus.
                 </p>
               </div>
             </div>
           </div>
-
           <div>
             <h3 className="font-mono text-xs uppercase tracking-wider text-secondary font-bold mb-2">
               Core Engineering Stack
@@ -696,11 +663,11 @@ Frontend & Creative: Next.js 15, React, Tailwind CSS, Unity 2D (C# / HLSL)
             </button>
             <button
               type="button"
-              onClick={downloadPlainCv}
+              onClick={downloadCvPdf}
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-on-primary rounded font-mono text-xs uppercase tracking-wider hover:bg-primary-container cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Download CV (.txt)</span>
+              <span>Download CV (PDF)</span>
             </button>
           </div>
         </div>

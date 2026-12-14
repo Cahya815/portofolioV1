@@ -531,7 +531,7 @@ export function ProjectsPage({
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <a
-              href="mailto:irvancahyanugraha@gmail.com"
+              href="mailto:Icahya815@gmail.com"
               className="px-6 py-3 bg-secondary text-on-secondary rounded-lg font-mono text-xs font-medium hover:bg-primary transition-all shadow-sm flex items-center justify-center gap-2 whitespace-nowrap"
             >
               <Mail className="w-4 h-4" />

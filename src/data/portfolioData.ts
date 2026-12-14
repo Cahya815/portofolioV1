@@ -7,8 +7,7 @@ import type {
 } from '../types';
 
 export const IMAGES = {
-  portrait:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAJLXNFwuhY5AdHPYxKIdH8QslWWsMOJbKv4mFRlIcEhpB0d97lv5eVSHwj6Z4QnJtJ1dbhFlNciKg4TjXxGa_qqsaYqLgjnBhcxR7ilB0NCaBrphIWLjIXflN1upJw6O_IvkJTfLFC2OwfD568yycA-N_6WOVcId1VAGIBhnk85Dl-B2vSJYM-uZorRTiApLXWFfoZP7f469SR1VnRsrusUU8tpX4kIPKCZ_Ul9g',
+  portrait: '/profile-irvan.jpeg',
   deskWorkspace:
     'https://lh3.googleusercontent.com/aida-public/AB6AXuDjCe9oCfvWvArNv2f9Z_DDinzyLN6ep8yWmIvCVurS1Pe1v2qzG8WUIqTVWGok1zAkiUkBPPGV-dI0Qt1Ck2aoXpDGhMnXdzAGpnTcBsyQWa3Jwb1UDjqYQoEPDR_adPav7RsU5Db62vrB7H8I0cg32FemyoP2BUT7gdVXXLwjENfMHUuz83-z6Lh8dZ6FozYnw6zWbAJl5-r2_pTC7Vc6o125el8yyPWyDoXxWw',
   sketchbook:
